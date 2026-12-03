@@ -166,11 +166,11 @@ _Optional: link to your code, an output file or an online result._
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+ I built a small digital twin of Twekkelerveld in Enschede that links energy, ecology and mobility using open data, Python scripts and QGIS. I took the boundary and CBS figures from PDOK, made a table of all buildings from BAG and joined the 3D BAG heights and roofs by building ID. For energy I multiplied the CBS average gas and electricity use per dwelling by the dwellings per building and estimated rooftop PV from roof areas and the PVGIS yield. For ecology I subtracted the AHN terrain model from the surface model to get tree canopy, and tested the height threshold (11.5% at 2 m, 8.5% at 3 m, 5.2% at 5 m), keeping 3 m. For mobility I measured straight-line distance to the nearest OSM bus stop and charger. In QGIS I styled the buildings by score, added labels and exported a print layout as a 300 dpi PNG.
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+ I struggled in several places as the exercise was quite large. Firstly, my code on ecology to extract canopies was not working. I fixed that with the help of an AI LLM agent and my own limited coding skills. Secondly, the QGIS hover to inspect label feature was not working. After several rounds of troubleshooting and restarting I finally got it to work. Very frequently I got lost as to where I am supposed to complete the TODOs and had to parse through the code many times.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+I do not possess great coding skills and haven't worked with web services before this degree, therefore I do not feel confident in using these methods for my own twin. I do not think I shall use programming or API based data gathering.
 
 ### Exercise B2: Sensor data integration
 
