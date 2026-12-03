@@ -158,10 +158,13 @@ Twinmotion provides a very flexible and user friendly way to demonstrate your 3d
 ### Exercise B1: Cross-domain digital twin
 
 **Result**
-
-![Exercise B1 result](figures/track-b/b1_result.png)
-
-_Optional: link to your code, an output file or an online result._
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-b/Ex8b.png
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-b/Ex8b_Notes.docx
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-b/Output%203d.png
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-b/area_manifest.json
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-b/columns_provenance.csv
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-b/figures_of_record.json
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-b/twin_twekkelerveld.gpkg
 
 **Reflection**
 
