@@ -178,10 +178,8 @@ I do not possess great coding skills and haven't worked with web services before
 ### Exercise B2: Sensor data integration
 
 **Result**
-
-![Exercise B2 result](figures/track-b/b2_result.png)
-
-_Optional: link to your code, an output file or an online result._
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-b/enschede-sensor-twin.rar
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-b/Output.PNG
 
 **Reflection**
 
