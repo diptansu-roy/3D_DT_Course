@@ -186,8 +186,10 @@ _Optional: link to your code, an output file or an online result._
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+I integrated temperature data of Enschede from a live sensor (RIVM Samen Meten box SMC_19460) into my digital twin using APIs and a virtual environment. The web page showcasing the temperature data was running on a server created using HTML, CSS and Javascript. The API automatically recovers the readings and displays it. HTML and CSS were used to create and design the page, Javascript to incorporate the live sensor readings being reflected from the API integration. The virtual environment was built to keep the project's Python packages (FastAPI, Uvicorn, HTTPX) separate from the rest of the computer. That way the versions don't clash with other projects, and the project can be reinstalled from requirements.txt on any machine.
+
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+I struggled with the initial environment setup as I had a different version of python installed. I changed the commands and it worked. Secondly, there was an indentation error in the css code which VSCode pointed out and I corrected in the 41st line. Also while creating the initial files inside the sensor folder, every file ended with .txt which I had to remove for them to work as the extensions I had assigned.
+
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+Although the focus of my twin is most likely going to be about digital tourism, I do believe basic integration of some sensor data shall be useful (such as temperature/noise etc.) I may use it for my final project.
