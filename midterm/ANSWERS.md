@@ -65,8 +65,11 @@ Add one row for each stakeholder.
 _Note_: this is not related to the performance of the Digital Twin nor to the quality of your work. Think of what are the users expectations and what are the things they want to see in the Digital Twin.
 
 Navigable Visualisation of the Innenstadt Region: Ability to browse, rotate, zoom and navigate the Innenstadt region in 3D. Which are the popular tourist attractions? 
+
 Information about the attractions: When was this built? What is this museum about? Basic facts about the monument/structure etc.
+
 Public Transport locations and timetable data: Where is the nearby public transport stop? When is the next train? Is my train delayed/cancelled?
+
 Weather and Air Quality data: Temperature in Colgone, Humidity? What is the air quality like?
 
 **How will you measure these outcomes?**
