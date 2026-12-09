@@ -47,8 +47,11 @@ The combination of near real time API data and 3d representation will allow tour
 **What questions can your Digital Twin answer?**
 
 When is the next bus/tram/metro/train coming from the respective public transport stop within the Innenstadt? Where is it headed to?
+
 What are the various monuments found in the Innenstadt region? What are some basic facts about them?
+
 What is the current temperature like in Cologne? Is it humid? Will it rain/snow?
+
 How is the air quality like in Cologne?
 
 **Who are your target audience and stakeholders?**
@@ -68,9 +71,11 @@ Navigable 3D Visualisation of the Innenstadt Region: Ability to explore the Inne
 
 Information about Tourist Attractions: Availability of basic information about individual attractions, including their names, historical background, construction dates, cultural significance and purpose. For example, Information about the Cologne Cathedral and when it was built.
 
-3. Public Transport Locations and Timetable Information: Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times and relevant service information, including delays, cancellations and platform information where available.
+Public Transport Locations and Timetable Information: Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times and relevant service information, including delays, cancellations and platform information where available.
 
-4. Weather and Air Quality Information: Availability of near real-time environmental information for Cologne, including current temperature, humidity, precipitation, wind conditions and general weather conditions. Users should also be able to assess local air quality through available pollution measurements and indicators.
+Weather and Air Quality Information: Availability of near real-time environmental information for Cologne, including current temperature (in Celcius), humidity (in %), precipitation (in mm). Users should also be able to assess local air quality through available pollution measurements and indicators (AQI Index).
+
+Digital Twin Access in German and English: Option to view the information given by the digital twin in German and English.
 
 **How will you measure these outcomes?**
 
