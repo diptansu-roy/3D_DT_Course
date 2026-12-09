@@ -1,7 +1,7 @@
 # Midterm Assignment – Answer Sheet
 
 **Student name:** Diptansu Roy
-**Date:** _submission date_
+**Date:** 15th December, 2026
 
 ## Preparation: existing Digital Twins
 
@@ -35,11 +35,13 @@
 
 ### 1.1 Your study case
 
-**Study case:** _Your answer here._
+**Study case:** 3D Digital Twin of the Innenstadt region in Cologne, Germany 
 
 **What is your Digital Twin goal?**
 
-_Your answer here._
+My digital twin aims to help German and foreign tourists navigate and explore the central district of 'Koln-Innenstadt' in the city of Cologne, which has most of the medieval and ancient tourist attractions of the city. The digital twin will have a photo-real 3d representation of the district (mesh + building data), allowing users to easily identify and navigate the various monuments and buidlings in the region. Along with 3d representation, the twin will also incorporate near real-time temperature, air pollution and public transport timetable data via open APIs to help the user know the current temperature, weather, air quality and where the nearby bus, tram, metro and train stations are and when they depart next.
+
+The combination of near real time API data and 3d representation will allow tourists to plan their outings in the district, become more aware about the monuments, know what to wear and carry based on the local temperature, weather and air quality and finally identify and access the nearest appropriate public transport stop such as the Cologne central station.
 
 **What questions can your Digital Twin answer?**
 
