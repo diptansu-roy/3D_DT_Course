@@ -64,13 +64,13 @@ Add one row for each stakeholder.
 
 _Note_: this is not related to the performance of the Digital Twin nor to the quality of your work. Think of what are the users expectations and what are the things they want to see in the Digital Twin.
 
-Navigable Visualisation of the Innenstadt Region: Ability to browse, rotate, zoom and navigate the Innenstadt region in 3D. Which are the popular tourist attractions? 
+Navigable 3D Visualisation of the Innenstadt Region: Ability to explore the Innenstadt region through a three-dimensional representation, including browsing, rotating, zooming and navigating the urban environment. Users should be able to identify popular tourist attractions, historical monuments, museums, buildings and public spaces.
 
-Information about the attractions: When was this built? What is this museum about? Basic facts about the monument/structure etc.
+Information about Tourist Attractions: Availability of basic information about individual attractions, including their names, historical background, construction dates, cultural significance and purpose. For example, Information about the Cologne Cathedral and when it was built.
 
-Public Transport locations and timetable data: Where is the nearby public transport stop? When is the next train? Is my train delayed/cancelled?
+3. Public Transport Locations and Timetable Information: Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times and relevant service information, including delays, cancellations and platform information where available.
 
-Weather and Air Quality data: Temperature in Colgone, Humidity? What is the air quality like?
+4. Weather and Air Quality Information: Availability of near real-time environmental information for Cologne, including current temperature, humidity, precipitation, wind conditions and general weather conditions. Users should also be able to assess local air quality through available pollution measurements and indicators.
 
 **How will you measure these outcomes?**
 
