@@ -48,6 +48,10 @@ The combination of near real time API data and 3d representation will allow tour
 
 Existing tools each cover only part of this: Google Maps/Bing Maps show attractions as flat pins, transport in Deutsche Bahn or KVB and weather as another widget live in separate apps. They don't show what a building looks like, how far apart places are, or how weather and departure times affect what is worth visiting. The 3D view lets first-time visitors recognise landmarks and judge distances at a glance, while the live data tells them whether a visit fits before their departure.
 
+**Why this area:** The Innenstadt district is the part of Cologne most tourists visit. It has the Cathedral, the Old Town and the central station, so attractions and public transport are close together. The 3D data (textured mesh and LoD2 buildings) is open and available for it, and one district is a realistic size for a quartile long project.
+
+**The user and the decision:** The user is a tourist on a short stay, for example someone who has a few hours before their train leaves. The twin supports one multi-criteria decision: "In this weather, can I visit this attraction now, and still catch my train?"
+
 **What questions can your Digital Twin answer?**
 
 Q1. Which attractions are near my current position or a chosen stop, and what are they?
@@ -58,7 +62,7 @@ Q3. What is the weather now (temperature, humidity, precipitation), and is it su
 
 Q4. When is the next bus, tram, metro or train from a nearby stop, where is it headed, is it delayed?
 
-Q5. Can I fit an attraction before my departure? (multi-criteria decision, combining different items)
+Q5. Can I visit an attraction before my departure? (multi-criteria decision, combining different items)
 
 
 **Who are your target audience and stakeholders?**
@@ -86,11 +90,11 @@ Measure: At least 10 attractions are marked on the map and listed in a side pane
 R2. Information about Tourist Attractions (answers Q2; High priority): Availability of basic information about individual attractions, including their names, historical background, construction dates, cultural significance and purpose. For example, information about the Cologne Cathedral and when it was built.
 Measure: Every attraction has the same set of information fields. The information is shown as cards in a side list that users can scroll and browse.
 
-R3. Weather Information (answers Q3,Q5; High priority): Availability of near real-time weather information for Cologne, including current temperature (in Celsius), humidity (in %) and precipitation (in mm), refreshed at least every hour with the time of the reading shown. This is important because the weather decides whether outdoor or indoor sights are suitable, which is central to the final decision.
+R3. Weather Information (answers Q3,Q5; High priority): Availability of near real-time weather information for Cologne, including current temperature (in Celsius), humidity (in %) and precipitation (in mm), refreshed at least every hour with the time of the reading shown. This is important because the weather helps the tourists decide what to wear and carry, and whether to go out now.
 Measure: Weather data is refreshed at least every hour, with the time of the reading shown. 
 
 R4. Public Transport Locations and Timetable Information (answers Q4, Q5; High priority): Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times, delays and relevant service information. It is important because knowing when they can leave is what limits how long a traveller can spend at an attraction.
-Measure: The next departures are shown for each selected stop with departure time, platform, destinations and potential delays.
+Measure: The next departures are shown for each selected stop. Trains show time, destination, delay and platform. Bus, tram and metro show scheduled time and destination.
 
 R5. Digital Twin Access in German and English (answers all questions; High priority): Option to view the information given by the digital twin in German and English, covering all interface text and attraction information. Language is important because the two user groups are defined by language, and neither can use the twin without it.
 Measure: All interface text and attraction information is available in both languages.
@@ -102,12 +106,12 @@ Define a few SMART indicators. Each indicator must be Specific, Measurable, Achi
 | Indicator name | Description | Unit of measurement | Frequency |
 | --- | --- | --- | --- |
 | Attractions in the twin | Number of tourist attractions that are marked on the map and listed with an information card in the side panel (R1, R2). Target: at least 10. | Count | Static (checked before release) |
-| Attraction information completeness | Share of attractions where all information fields (name, history, construction date, significance) are filled in (R2). | % of attractions | Static (checked before release) |
+| Attraction information completeness | Share of attractions where all information fields (name, history, construction date, significance) are filled in (R2). Target: 75% | % of attractions | Static (checked before release) |
 | Current temperature | Latest air temperature measured for Cologne, with the time of the reading (R3). | °C | Hourly |
 | Current humidity | Latest relative humidity for Cologne, with the time of the reading (R3). | % | Hourly |
 | Current precipitation | Latest precipitation amount for Cologne, with the time of the reading (R3). | mm | Hourly |
 | Upcoming departures per stop | Next departures from a selected bus, tram, metro or train stop, with their destinations and delays (R4). | Departure time and destination | Updated on each stop selection |
-| Available languages | Share of text available in both German and English (R5). | % of text items | Static (checked before release) |
+| Available languages | Share of text available in both German and English (R5). Target: 100% | % of text items | Static (checked before release) |
 
 
 ## 2. Collection and Interactions
@@ -118,23 +122,24 @@ Explain which data you need, whether it is available, and whether it is open sou
 
 | Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
 | --- | --- | --- | --- | --- | --- |
-| 3D textured mesh of Köln Innenstadt | Photo-real 3D visualisation (R1) | Yes | Open data. Geobasis NRW provides this data under the Data License Germany - Zero - Version 2.0 ; any use is permitted without restrictions or conditions. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/3dmesh/3dmesh/ | Download, clip to boundary and run locally|
-| 3D LoD2 building data of Innenstadt | Building outlines and IDs, so attractions can be selected and highlighted in the 3D view (R1, R2) | Yes | Open data. Licence: Geobasis NRW provides this data under the Data License Germany - Zero - Version 2.0 ; any use is permitted without restrictions or conditions. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/ | Download the 1 km CityGML tiles covering Innenstadt, then clip to the district boundary |
-| Innenstadt district boundary | Limits the model and data to the study area (R1) | Yes | Open data. Licence: Data License Germany – Zero – Version 2.0 Any use is permitted without restrictions or conditions.| City of Cologne open data (Stadtbezirke, shapefile, UTM 32N), via Open.NRW: https://ckan.open.nrw.de/dataset/stadtbezirke-koln-k | Download the shapefile and select the Innenstadt polygon in GIS software |
-| Attraction names, locations and descriptions | Attraction cards (R2) | Yes | Open data. Licence: Wikidata is CC0, Wikipedia text is CC BY-SA 4.0 | Wikidata and Wikipedia: https://www.wikidata.org and https://www.wikipedia.org/| Choose about 10 attractions and collect the facts into one GeoJSON file. Write short descriptions in German and English. |
+| 3D textured mesh of Cologne Innenstadt (SLPK file) | Photo-real 3D visualisation (R1) | Yes | Open data. Geobasis NRW provides this data under the Data License Germany - Zero - Version 2.0 ; any use is permitted without restrictions or conditions. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/3dmesh/3dmesh/ | Download, clip to boundary and run locally|
+| 3D LoD2 building data of Innenstadt (IJS file) | Building outlines and ID, so the 3D mesh sits on it and the labels attach to something in the 3D view (R1, R2) | Yes | Open data. Licence: Geobasis NRW provides this data under the Data License Germany - Zero - Version 2.0 ; any use is permitted without restrictions or conditions. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/ | Download the 1 km CityGML tiles covering Innenstadt, then clip to the district boundary |
+| Innenstadt district boundary (.shp file) | Limits the model and data to the study area (R1) | Yes | Open data. Licence: Data License Germany – Zero – Version 2.0 Any use is permitted without restrictions or conditions.| City of Cologne open data (Stadtbezirke, shapefile, UTM 32N), via Open.NRW: https://ckan.open.nrw.de/dataset/stadtbezirke-koln-k | Download the shapefile and select the Innenstadt polygon in GIS software |
+| Attraction names, locations and descriptions | Attraction cards (R2) | Yes | Open data. Licence: Wikidata is CC0, Wikipedia text is CC BY-SA 4.0 | Wikidata and Wikipedia: https://www.wikidata.org and https://www.wikipedia.org/| Choose about 10 attractions and collect the facts into one GeoJSON file. Write short descriptions in German and English with text from both websites. |
 | Rail stations of Cologne | Identify the rail stations in Innenstadt and link each to its departure (R4) | Yes | Open data. Source Deutsche Bahn StaDa, licence CC BY 4.0. May be shared with attribution. | DB StaDa, via InfraNode: https://infranode.dev/en/api/getCityStations/ | API call (JSON)|
 | Live train departures: Time, destination, delay, platform | Next trains at each rail station (R4) | Yes | Open data. Source DB Timetables, licence CC BY 4.0. May be shared with attribution. | DB Timetables, via InfraNode: https://infranode.dev/en/api/getStationDepartures/ | API call (JSON) |
 | Public transport stops of Cologne (bus, tram, metro) | Show stops as markers in visualisation (R4) | Yes | Open data. Source DELFI GTFS, licence CC BY 4.0, attribution "DELFI e.V.". May be shared with attribution. | DELFI, via InfraNode: https://infranode.dev/en/api/getCityTransit/ | API call (JSON) |
 | Scheduled departure times and destinations for bus, tram and metro | Show the next departure time and destination at each stop (R4) | Yes | Open data. Source VRS timetable (GTFS), licence CC BY 4.0, credit VRS. May be shared with attribution. | VRS, via Offene Daten Köln: https://offenedaten-koeln.de/dataset/vrs-verkehrsdaten-gtfs | Download the GTFS zip, reduce it to Innenstadt stops with a script |
 | Hourly weather (temperature, humidity, precipitation) | Current weather (R3) | Yes | License: DL-DE BY 2.0. Source, license URL and timestamp are included in every API response in the meta and attribution block.| InfraNode: https://infranode.dev/en/data/weather-api/ | API call (JSON), refreshed hourly |
 
+**Large data access**: Large files not uploadable to github shall be shared via GoogleDrive.
 
 
 ## 3. Process and Analysis
 
 ### 3.1 How can the data interact with each other?
 
-All the data is linked through location or time. Each attraction is linked to its LoD2 building by the building ID stored in the attraction file. The building is highlighted on the map, and the same ID connects it to its card in the side list, so selecting either one highlights the other (R1, R2). The photo-textured mesh is the visual layer, and the LoD2 buildings provide the identifiers and outlines.
+All the data is linked through location or time. Each attraction is linked to its LoD2 building by the building ID stored in the attraction file. The building is labelled on the map, and the same ID connects it to its card in the side list, so selecting either one highlights the other (R1, R2). The photo-textured mesh is the visual layer, and the LoD2 buildings provide the identifiers and outlines.
 
 Public transport stops and attractions are linked by distance: for a selected stop, the attractions within walking distance are found, and the stop's next departures are shown next to them (R4). Rail stations are linked to their live train departures by the station number, and bus, tram and metro stops are linked to the scheduled timetable. The current weather is linked to the attractions by their type so that users can see which places suit the conditions (R3).
 
