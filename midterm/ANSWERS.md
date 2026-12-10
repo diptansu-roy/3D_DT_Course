@@ -73,10 +73,10 @@ High: Important functionality, shall be completed after top priorities have been
 Low: Least important to the twin's functioning
 
 R1. Navigable 3D Visualisation of the Innenstadt Region (answers Q1, Q2, Q5; Top priority): Ability to explore the Innenstadt region through a 3D representation, including browsing, rotating, zooming and navigating the urban environment. Users should be able to identify popular tourist attractions, historical monuments, museums, buildings and public spaces.
-Measure: at least 10 attractions can be selected directly in the 3D view.
+Measure: At least 10 attractions are marked on the map and listed in a side panel.
 
 R2. Information about Tourist Attractions (answers Q2; High priority): Availability of basic information about individual attractions, including their names, historical background, construction dates, cultural significance and purpose. For example, information about the Cologne Cathedral and when it was built.
-Measure: every attraction has the same set of information fields.
+Measure: Every attraction has the same set of information fields. The information is shown as cards in a side list that users can scroll and browse.
 
 R3. Weather Information (answers Q3,Q5; High priority): Availability of near real-time weather information for Cologne, including current temperature (in Celsius), humidity (in %) and precipitation (in mm), refreshed at least every hour with the time of the reading shown. This is important because the weather decides whether outdoor or indoor sights are suitable, which is central to the final decision.
 Measure: Weather data is refreshed at least every hour, with the time of the reading shown. 
@@ -93,7 +93,7 @@ Define a few SMART indicators. Each indicator must be Specific, Measurable, Achi
 
 | Indicator name | Description | Unit of measurement | Frequency |
 | --- | --- | --- | --- |
-| Attractions in the twin | Number of tourist attractions that can be selected in the twin and show their information card (R1, R2). | Count | Static (checked before release) |
+| Attractions in the twin | Number of tourist attractions that are marked on the map and listed with an information card in the side panel (R1, R2). Target: at least 10. | Count | Static (checked before release) |
 | Attraction information completeness | Share of attractions where all information fields (name, history, construction date, significance) are filled in (R2). | % of attractions | Static (checked before release) |
 | Current temperature | Latest air temperature measured for Cologne, with the time of the reading (R3). | °C | Hourly |
 | Current humidity | Latest relative humidity for Cologne, with the time of the reading (R3). | % | Hourly |
@@ -113,7 +113,7 @@ Explain which data you need, whether it is available, and whether it is open sou
 | 3D textured mesh of Köln Innenstadt | Photo-real 3D visualisation (R1) | Yes | Open data. Geobasis NRW provides this data under the Data License Germany - Zero - Version 2.0 ; any use is permitted without restrictions or conditions. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/3dmesh/3dmesh/ | Download, clip to boundary and run locally|
 | 3D LoD2 building data of Innenstadt | Building outlines and IDs, so attractions can be selected and highlighted in the 3D view (R1, R2) | Yes | Open data. Licence: Geobasis NRW provides this data under the Data License Germany - Zero - Version 2.0 ; any use is permitted without restrictions or conditions. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/ | Download the 1 km CityGML tiles covering Innenstadt, then clip to the district boundary |
 | Innenstadt district boundary | Limits the model and data to the study area (R1) | Yes | Open data. Licence: Data License Germany – Zero – Version 2.0 Any use is permitted without restrictions or conditions.| City of Cologne open data (Stadtbezirke, shapefile, UTM 32N), via Open.NRW: https://ckan.open.nrw.de/dataset/stadtbezirke-koln-k | Download the shapefile and select the Innenstadt polygon in GIS software |
-| Attraction names, locations and descriptions | Attraction cards (R2) | Yes | Open data. Licence: Wikidata is CC0, Wikipedia text is CC BY-SA 4.0 | Wikidata and Wikipedia: https://www.wikidata.org and https://www.wikipedia.org/| Choose about 10 attractions, then collect the fields from these sources into one GeoJSON file, and write short descriptions in German and English |
+| Attraction names, locations and descriptions | Attraction cards (R2) | Yes | Open data. Licence: Wikidata is CC0, Wikipedia text is CC BY-SA 4.0 | Wikidata and Wikipedia: https://www.wikidata.org and https://www.wikipedia.org/| Choose about 10 attractions and collect the facts into one GeoJSON file. Write short descriptions in German and English. |
 | Rail stations of Cologne | Identify the rail stations in Innenstadt and link each to its departure (R4) | Yes | Open data. Source Deutsche Bahn StaDa, licence CC BY 4.0. May be shared with attribution. | DB StaDa, via InfraNode: https://infranode.dev/en/api/getCityStations/ | API call (JSON)|
 | Live train departures: Time, destination, delay, platform | Next trains at each rail station (R4) | Yes | Open data. Source DB Timetables, licence CC BY 4.0. May be shared with attribution. | DB Timetables, via InfraNode: https://infranode.dev/en/api/getStationDepartures/ | API call (JSON) |
 | Public transport stops of Cologne (bus, tram, metro) | Show stops as markers in visualisation (R4) | Yes | Open data. Source DELFI GTFS, licence CC BY 4.0, attribution "DELFI e.V.". May be shared with attribution. | DELFI, via InfraNode: https://infranode.dev/en/api/getCityTransit/ | API call (JSON) |
@@ -126,7 +126,7 @@ Explain which data you need, whether it is available, and whether it is open sou
 
 ### 3.1 How can the data interact with each other?
 
-All the data is linked through location or time. The attraction data and the LoD2 buildings cum mesh are joined together. Each attraction's coordinates are matched to the building data that contains them, so the building ID can be used to highlight and select it in the 3D view and to show its information card (R1, R2). The photo-textured mesh is the visual layer, and the LoD2 buildings provide the identifiers and outlines.
+All the data is linked through location or time. Each attraction is linked to its LoD2 building by the building ID stored in the attraction file. The building is highlighted on the map, and the same ID connects it to its card in the side list, so selecting either one highlights the other (R1, R2). The photo-textured mesh is the visual layer, and the LoD2 buildings provide the identifiers and outlines.
 
 Public transport stops and attractions are linked by distance: for a selected stop, the attractions within walking distance are found, and the stop's next departures are shown next to them (R4). Rail stations are linked to their live train departures by the station number, and bus, tram and metro stops are linked to the scheduled timetable. The current weather is linked to the attractions by their type so that users can see which places suit the conditions (R3).
 
@@ -134,14 +134,15 @@ Together, the stop's next departure, the distance to an attraction and the curre
 
 ### 3.2 How can you process the data?
 
-1. **Prepare the 3D data:** Download the mesh and LoD2 scene layer packages (SLPK, I3S) for Innenstadt and diplay locally with an I3S server. The CityGML tile of the same area is used to read the LoD2 building IDs.
-2. **Build the attraction dataset:** Choose about 10 attractions, collect their coordinates, history, construction date and significance, write the descriptions in German and English. Each attraction is linked to its LoD2 building ID.
-3. **Prepare the stops:** Download the bus, tram, metro and rail stops, keep only those inside the Innenstadt boundary in a GeoJSON.
-4. **Prepare the scheduled timetable:** Reduce the VRS timetable to the Innenstadt stops with a script, giving the scheduled departure time and destination for bus, tram and metro.
-5. **Fetch live data:** Train, metro, bus, tram departures (time, destination, delay and platform where available) are requested from the API when a station is selected, and weather is requested hourly. Each response is reduced to the fields the interface needs, with its timestamp.
-6. **Handle missing data:** If a live source fails, the twin shows the last reading with its time/or scheduled time
-7. **Translate:** All interface text and attraction descriptions are stored in German and English files, and the interface switches between them.
-8. **Show results:** The 3D scene, attraction cards, stops, departures and weather are drawn in one web page, which runs locally.
+1. Prepare the 3D data: Download the mesh and LoD2 scene layer packages (SLPK, I3S) for Innenstadt and display them locally with an I3S server.
+2. Build the attraction dataset: Choose about 10 attractions and collect their name, coordinates, history, construction date and significance. Write the descriptions in German and English and incorporate it into the website.
+3. Label the attractions: Draw each attraction's name as a label on the 3D map at its coordinates. 
+4. Prepare the stops: Download the bus, tram, metro and rail stops and keep only those inside the Innenstadt boundary in a GeoJSON.
+5. Prepare the scheduled timetable: Reduce the VRS timetable to the Innenstadt stops with a Python script, giving the scheduled departure time and destination for bus, tram and metro.
+6. Fetch live data: Train departures (time, destination, delay and platform where available) are requested from the API when a station is selected, and weather is requested hourly. Each response is reduced to the fields the interface needs, with its timestamp.
+7. Handle missing data: If a live source fails, the twin shows the last reading with its time.
+8. Translate: All interface text and attraction descriptions are stored in German and English files, and the interface switches between them.
+9. Show results: The 3D scene with the attraction labels, a separate scrollable list of attraction cards, the stops, departures and weather are drawn in one web page, which runs locally.
 
 ### 3.3 Flowchart
 
@@ -155,7 +156,16 @@ Show the relationships and processes that need to occur in your Digital Twin. Sa
 
 | Step | Method | Tool | Why this choice? |
 | --- | --- | --- | --- |
-| _Processing or visualization step_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
+| _Example: Processing or visualization step_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
+| 1. Prepare the 3D data | Download the textured mesh and LoD2 building scene layer packages (SLPK, I3S) for Innenstadt. Local streaming through the computer. | I3S server (loaders.gl, Node.js) | A browser cannot read SLPK files directly, and a local server is simple to set up. It is simple to do and there is a time constraint. |
+| 2. Build the attraction dataset | Choose about 10 attractions. Collect name, coordinates, history, construction date and significance, write the descriptions in German and English, and store everything in one GeoJSON file. | Wikidata, Wikipedia, GeoJSON | Both sources have open licences, and a GeoJSON file can be read by the web page directly. |
+| 3. Label the attractions | Draw each attraction's name as a label on the 3D map at its coordinates. | CesiumJS labels | Labels need no link between attractions and building data, and with about 10 attractions a manual check is quick. |
+| 4. Prepare the stops | Download the bus, tram, metro and rail stops, keep only those inside the Innenstadt boundary, and save them as GeoJSON for the web page and as a GeoPackage for storage. | QGIS, Python script | The web page reads GeoJSON, and the GeoPackage is a single file that is easy to store and submit. |
+| 5. Prepare the scheduled timetable | Reduce the VRS timetable to the Innenstadt stops, giving the scheduled departure time and destination for bus, tram and metro. | Python| The live API does not give departure times for these modes, and the reduced file is small enough for the browser. A single script is simple to run.|
+| 6. Fetch live data | Request train departures (time, destination, delay, platform where available) when a station is selected, and weather every hour. Reduce each response to the fields the interface needs and keep its timestamp. | JavaScript in the browser, InfraNode API | One keyless service returns JSON with source, licence and time in every response, so no extra accounts or keys are needed. |
+| 7. Handle missing data | If a live source fails, show the last reading with its time. | JavaScript | Users can see how old a value is instead of an empty panel. |
+| 8. Translate | Keep all interface text and attraction descriptions in German and English files, and switch between them with a button. | JSON files, JavaScript | Simple application |
+| 9. Show the results | Draw the 3D scene with the attraction labels, a separate scrollable list of attraction cards, the stops, departures and weather in one web page. The page and data are stored in my computer. | CesiumJS, HTML and JavaScript, Python | CesiumJS is free and runs in the browser, so the twin is interactive without installing anything.|
 
 ## 4. Insights
 
