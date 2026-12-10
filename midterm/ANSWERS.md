@@ -148,7 +148,8 @@ Together, the stop's next departure, the distance to an attraction and the curre
 
 Show the relationships and processes that need to occur in your Digital Twin.
 
-[Flowchart of the Digital Twin]:https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/Flowchart%20for%20architecture.png
+Flowchart of the Digital Twin:
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/Flowchart%20for%20architecture.png
 
 ### 3.4 Methods and tools
 
