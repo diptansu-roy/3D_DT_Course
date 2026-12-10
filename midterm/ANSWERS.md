@@ -155,7 +155,6 @@ https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/Flowchart
 
 | Step | Method | Tool | Why this choice? |
 | --- | --- | --- | --- |
-| _Example: Processing or visualization step_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
 | 1. Prepare the 3D data | Download the textured mesh and LoD2 building scene layer packages (SLPK, I3S) for Innenstadt. Local streaming through the computer. | I3S server (loaders.gl, Node.js) | A browser cannot read SLPK files directly, and a local server is simple to set up. It is simple to do and there is a time constraint. |
 | 2. Build the attraction dataset | Choose about 10 attractions. Collect name, coordinates, history, construction date and significance, write the descriptions in German and English, and store everything in one GeoJSON file. | Wikidata, Wikipedia, GeoJSON | Both sources have open licences, and a GeoJSON file can be read by the web page directly. |
 | 3. Label the attractions | Draw each attraction's name as a label on the 3D map at its coordinates. | CesiumJS labels | Labels need no link between attractions and building data, and with about 10 attractions a manual check is quick. |
