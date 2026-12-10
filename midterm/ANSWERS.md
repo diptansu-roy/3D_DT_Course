@@ -115,13 +115,14 @@ Explain which data you need, whether it is available, and whether it is open sou
 
 | Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
 | --- | --- | --- | --- | --- | --- |
-| 3D Mesh of Cologne Innenstadt | 3D Visualisation |Yes | Open Source | Geoportal NRW: https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/3dmesh/3dmesh/  | Download and access locally | 
-| 3D LOD 2 Building Data of Cologne Innenstadt | Applying mesh to it for 3D Visualisation | Yes | Open source | Geoportal NRW: https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/ | Download and access locally |
-| Hourly weather data of Cologne | To showcase the current weather conditions in the central district | Yes | Open source | InfraNode.dev: https://infranode.dev/en/data/weather-api/| API call |
-| Hourly weather warning data for Cologne | To add weather warnings in the digital twin | Yes | Open source | InfraNode.dev: https://infranode.dev/en/data/weather-warnings-api/ | API call |
-| Air quality data for Cologne | To show the air quality in the district in the twin | Yes | Open source | InfraNode.dev: https://infranode.dev/en/data/air-quality-api/ | API call |
-| Train/Tram/Bus/Metro stop and schedule data for Cologne | To show the various public transport stops and their schedules | Yes | Open source | InfraNode.dev: https://infranode.dev/en/data/public-transport-api/ | API call |
-| 
+| 3D textured mesh of Köln Innenstadt | Photo-real 3D visualisation (R1) | Yes | Open data. Licence: Geobasis NRW open data licence [check the dataset metadata, likely Datenlizenz Deutschland Zero 2.0]. May be shared and redistributed. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/3dmesh/3dmesh/ | Download the tiles covering Innenstadt, then convert to a web format such as 3D Tiles |
+| 3D LoD2 building data of Innenstadt | Building outlines and IDs, so attractions can be selected and highlighted in the 3D view (R1, R2) | Yes | Open data. Licence: Geobasis NRW, any use without conditions. May be shared. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/ | Download the 1 km CityGML tiles covering Innenstadt, then clip to the district boundary |
+| Innenstadt district boundary | Limits the model and data to the study area (R1) | Yes | Open data. Licence: [check the dataset page]. Attribution required. | City of Cologne open data (Stadtbezirke, shapefile, UTM 32N), via Open.NRW: https://ckan.open.nrw.de/dataset/stadtbezirke-koln-k | Download the shapefile and select the Innenstadt polygon in GIS software |
+| Attraction names, locations and descriptions (history, construction date, significance) | Attraction cards (R2) | Yes | Open data. Wikidata is CC0, Wikipedia text is CC BY-SA 4.0 | Wikidata and Wikipedia: https://www.wikidata.org| Choose about 10 attractions, then collect the fields from these sources into one GeoJSON file, and write short descriptions in German and English |
+| Public transport stops of Köln | Show stops in the 3D view (R5) | Yes | Open data. Based on DELFI GTFS, licence CC BY 4.0 [check]. May be shared with attribution. | DELFI, via InfraNode: https://infranode.dev/en/api/getCityTransit/ | API call (JSON), filtered to stops inside Innenstadt |
+| Live departures, destinations and delays per stop | Next departures (R5) | Partly: live data for the central station, per-stop coverage to be checked | Open data. Source DB Timetables, GTFS-RT and transit associations. Licence CC BY 4.0 or association-specific [check per source]. | InfraNode: https://infranode.dev/en/data/public-transport-api/ | API call (JSON). If live data is unavailable for a stop, show scheduled departures |
+| Hourly weather (temperature, humidity, precipitation) | Current weather (R3) | Yes | Open data. Source DWD, via Bright Sky. DWD open data licence [check], attribution required. May be shared. | InfraNode: https://infranode.dev/en/data/weather-api/ | API call (JSON), refreshed hourly |
+| Air quality for Cologne | Current air quality (R4) | Yes | Open data. Source Umweltbundesamt (UBA). Licence [check], attribution required. | InfraNode: https://infranode.dev/en/data/air-quality-api/ | API call (JSON), latest reading with station and time |
 
 
 
