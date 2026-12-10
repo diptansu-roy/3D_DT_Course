@@ -32,7 +32,7 @@ https://citylab.gate-ai.eu/3d-city-model/
 | What is positive? | It combines air quality, heat, shadows and building data in one 3D view. The layers are easy to switch on and off. The time slider shows change over time, and the story guide helps new users. The sensors can be filtered by source and size, which makes them easier to read. |
 | What would you have done differently? | I would state the goal and target users on the page. I would explain terms like WBGT, UHI, LTB and UTB, and show where the data comes from and how often it is updated. |
 | Who are the target audience and stakeholders? | The audience is city officials and planners, and later citizens, businesses and researchers. The stakeholders are the GATE Institute, Sofia Municipality and Sofiaplan. |
-| How are outcomes measured? | No such measures are published per se. The project is described through milestones, such as building the 3D model and adding the air quality data. I would add the number of users and feedback from city officials. |
+| How are outcomes measured? | The outcomes can be judged by whether these layers work and are kept up to date, for example the pollutant map and the live sensor readings. I would have added the number of users, how often the sensor data is updated, and feedback from city officials on whether the twin helps their planning. |
 
 ## 1. Decision Making
 
