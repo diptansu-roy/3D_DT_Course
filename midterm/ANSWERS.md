@@ -40,19 +40,20 @@ https://www.dz.nrw.de/?lang=en
 
 **What is your Digital Twin goal?**
 
-My digital twin aims to help German and foreign tourists navigate and explore the central district of 'Koln-Innenstadt' in the city of Cologne, which has most of the medieval and ancient tourist attractions of the city. The digital twin will have a photo-real 3d representation of the district (mesh + building data), allowing users to easily identify and navigate the various monuments, museums, spaces and buildings in the region. Some basic information about the monuments, museums and other tourist attractions are also provided. Along with 3d representation, the twin will also incorporate near real-time temperature, air pollution and public transport timetable data via open APIs to help the user know the current temperature, weather, air quality and where the nearby bus, tram, metro and train stations are and when they depart next.
+This digital twin aims to help German and foreign tourists navigate and explore the central district of 'Koln-Innenstadt' in the city of Cologne, which has most of the medieval and ancient tourist attractions of the city. The digital twin will have a photo-real 3D representation of the district (mesh + building data), allowing users to easily identify and navigate the various monuments, museums, spaces and buildings in the region. Some basic information about the monuments, museums and other tourist attractions is also provided. Along with 3D representation, the twin will also incorporate near real-time temperature, air pollution and public transport timetable data via open APIs to help the user know the current temperature, weather, air quality and where the nearby bus, tram, metro and train stations are, examine their destinations and access upcoming departure times.
 
-The combination of near real time API data and 3d representation will allow tourists to plan their outings in the district, become more aware about the monuments, know what to wear and carry based on the local temperature, weather and air quality and finally identify and access the nearest appropriate public transport stop such as the Cologne central station.
+The combination of near real time API data and 3d representation will allow tourists to plan their outings in the district, become more aware about the monuments, know what to wear and carry based on the local temperature, weather and air quality and finally identify and access the nearest appropriate public transport stop such as the Cologne central station. Rather than consulting multiple information sources, users will be able to access relevant information within a single interactive environment. 
+
+Existing tools each cover only part of this: map apps show attractions as flat pins, and transport and weather live in separate apps. They don't show what a building looks like, how far apart places are, or how weather and departure times affect what is worth visiting. The 3D view lets first-time visitors recognise landmarks and judge distances at a glance, while the live data tells them whether a visit fits before their departure.
 
 **What questions can your Digital Twin answer?**
 
-When is the next bus/tram/metro/train coming from the respective public transport stop within the Innenstadt? Where is it headed to?
-
-What are the various monuments found in the Innenstadt region? What are some basic facts about them?
-
-What is the current temperature like in Cologne? Is it humid? Will it rain/snow?
-
-How is the air quality like in Cologne?
+Q1. Which attractions are near my current position or a chosen stop, and what are they?
+Q2. What is each attraction (history, construction date, significance, visiting information)?
+Q3. What is the weather now (temperature, humidity, precipitation), and is it suitable for outdoor or indoor sights?
+Q4. What is the air quality now?
+Q5. When is the next bus, tram, metro or train from a nearby stop, where is it headed?
+Q6. Can I fit an attraction before my departure? (multi-criteria decision, combining different items)
 
 **Who are your target audience and stakeholders?**
 
@@ -60,22 +61,35 @@ Add one row for each stakeholder.
 
 | Stakeholder | Who are they? | What would make them happy? | What do they demand from a Digital Twin? | Geoinformation literacy (low / medium / high) | Domain knowledge of the theme (low / medium / high) |
 | --- | --- | --- | --- | --- | --- |
-| German tourists visiting Colgone |Individuals who reside in Germany but outside Cologne or North Rhine - West Phalia, and are visiting Cologne for tourism | To easily navigate and be aware of the various places to visit in the Innenstadt district. For example, knowing when their train leaves from the central station through the digital twin could allow them to plan a short visit to one of the attractions nearby the station  | Good UI and UX design for simple operability, short loading times, readable text, option to translate in German| Low: Casual users who may or may not have a Geoinformation background | Low: Casual users with high turnover rates and limited number of uses per user |
-| Foreign tourists visiting Cologne | Individuals who do not reside in Germany and are visiting Cologne for tourism | To be able to have access to different types of relevant information needed by tourists (such as when does my bus leave? Will it rain today? etc.) in one convenient place and have the option to access it in English due to the local language barrier | A simple tool where they can explore the Innenstadt region digitally before visiting it whilst being aware of external factors like train delays, weather, air quality etc. Not too complicated to navigate (Simple UI and Polished UX) | Low: Tourists are casual users and may/may not possess Geo-information literacy | Low: Tourists across the world have vastly different backgrounds and will use the tool a limited number of times per user. Low domain knowledge of digital twins is expected.
+| German tourists visiting Cologne (short stays) |Individuals who reside in Germany but outside Cologne or North Rhine - Westphalia, and are visiting Cologne for tourism | To easily navigate and be aware of the various places to visit in the Innenstadt district; have local weather, air quality and public transport information shown together for easy planning in German. For example, Knowing when their train leaves from the central station and that it shall rain around that time will help them decide on an indoor attraction to visit near the station before the train leaves | Good UI and UX design for simple operability, short loading times, readable text, option to view the information in German| Low: Casual users who may or may not have a Geoinformation background | Low: Casual users with high turnover rates and limited number of uses per user |
+| Foreign tourists visiting Cologne (short stays) | Visitors from outside the city, e.g. a first-time visitor staying one night, with a connection to catch | To be able to have access to weather, air quality, public transport information needed by tourists (such as when does my bus leave? Will it rain today? etc.) in one convenient place and have the option to access it in English. Being able to find attractions and the next departure without reading German signs or timetables, and having terms like "Hbf" and "Gleis" explained. | A simple tool where they can explore the Innenstadt region digitally before/while visiting it whilst being aware of external factors like train delays, weather, air quality etc. Not too complicated to navigate (Simple UI and Polished UX) | Low: Tourists are casual users and may/may not possess Geo-information literacy | Low: Tourists across the world have vastly different backgrounds and will use the tool a limited number of times per user. Low domain knowledge of digital twins is expected.
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
 _Note_: this is not related to the performance of the Digital Twin nor to the quality of your work. Think of what are the users expectations and what are the things they want to see in the Digital Twin.
 
-Navigable 3D Visualisation of the Innenstadt Region: Ability to explore the Innenstadt region through a three-dimensional representation, including browsing, rotating, zooming and navigating the urban environment. Users should be able to identify popular tourist attractions, historical monuments, museums, buildings and public spaces.
+Priority Levels:
+Top: Has to be completed first. Core part of the twin
+High: Important functionality, shall be completed after top priorities have been attended to
+Low: Least important to the twin's functioning
 
-Information about Tourist Attractions: Availability of basic information about individual attractions, including their names, historical background, construction dates, cultural significance and purpose. For example, Information about the Cologne Cathedral and when it was built.
+R1. Navigable 3D Visualisation of the Innenstadt Region (answers Q1, Q2, Q6; Top priority): Ability to explore the Innenstadt region through a 3D representation, including browsing, rotating, zooming and navigating the urban environment. Users should be able to identify popular tourist attractions, historical monuments, museums, buildings and public spaces. At least 15 attractions are covered and can be selected directly in the 3D view.
+Measure: at least 10 attractions can be selected directly in the 3D view.
 
-Public Transport Locations and Timetable Information: Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times and relevant service information, including delays, cancellations and platform information where available.
+R2. Information about Tourist Attractions (answers Q2; High priority): Availability of basic information about individual attractions, including their names, historical background, construction dates, cultural significance and purpose. For example, information about the Cologne Cathedral and when it was built.
+Measure: every attraction has the same set of information fields.
 
-Weather and Air Quality Information: Availability of near real-time environmental information for Cologne, including current temperature (in Celcius), humidity (in %), precipitation (in mm). Users should also be able to assess local air quality through available pollution measurements and indicators (AQI Index).
+R3. Weather Information (answers Q3,Q6; High priority): Availability of near real-time weather information for Cologne, including current temperature (in Celsius), humidity (in %) and precipitation (in mm), refreshed at least every 30 minutes with the time of the reading shown. This is important because the weather decides whether outdoor or indoor sights are suitable, which is central to the final decision.
+Measure: Weather data is refreshed at least every hour, with the time of the reading shown.
 
-Digital Twin Access in German and English: Option to view the information given by the digital twin in German and English.
+R4. Air Quality Information (answers Q4,Q6; Low priority): Users should be able to assess local air quality through available pollution measurements and indicators (AQI Index), with time of the reading shown.
+Measure: Air quality data shows the latest available reading, with the time of the reading.
+
+R5. Public Transport Locations and Timetable Information (answers Q5,Q6; High priority): Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times and relevant service information. It is an important measure because knowing when they can leave is what limits how long a traveller can spend at an attraction.
+Measure: The next departures are shown for each selected stop with departure time.
+
+R6. Digital Twin Access in German and English (answers all questions; High priority): Option to view the information given by the digital twin in German and English, covering all interface text and attraction information. Language is important because the two user groups are defined by language, and neither can use the twin without it.
+Measure: All interface text and attraction information is available in both languages.
 
 **How will you measure these outcomes?**
 
