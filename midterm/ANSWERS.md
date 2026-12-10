@@ -19,18 +19,20 @@ https://www.dz.nrw.de/?lang=en
 | Who are the target audience and stakeholders? | The audience is researchers, common users, emergency services and city and state administrations. The stakeholders are the NRW Ministry of the Interior, IT.NRW and con terra, and Geobasis NRW. |
 | How are outcomes measured? | No success measures or user numbers are published. The outcomes can be judged by the goals of the project: whether all of NRW is covered, whether the 3D data is updated regularly, whether people without GIS knowledge can use it, and whether emergency services can make situation pictures quickly. |
 
-### Example 2: _name of the Digital Twin_
+### Example 2: 3D City Model of Sofia
 
-**Link for access:** _URL_
+**Link for access:** 
+
+https://citylab.gate-ai.eu/3d-city-model/
 
 | Question | Answer |
 | --- | --- |
-| What is the goal of the Digital Twin? | _Your answer here._ |
-| What questions can it answer? | _Your answer here._ |
-| What is positive? | _Your answer here._ |
-| What would you have done differently? | _Your answer here._ |
-| Who are the target audience and stakeholders? | _Your answer here._ |
-| How are outcomes measured? | _Your answer here._ |
+| What is the goal of the Digital Twin? | The Digital Twin of Sofia shows the city in 3D together with air quality, heat and energy data. the city officials can test urban processes before applying them in the real city. The user can switch on air quality zones, a pollutant map with a time slider, shadows by date and time, heat maps for 2024 and 2074, and live air quality sensors. The 3D buildings can also be coloured by height, walkability, energy use, electricity and heating demand, or building class. A story guide walks the user through the model. |
+| What questions can it answer? | It can show how air pollution changes across the city and over time, and what the air quality sensors measure. It can show where the low emission zone and the heat islands are, now and in 2074. It can show how shadows fall on buildings at a chosen date and time. It can also show which buildings are tall, which areas are walkable, and where energy, electricity and heating demand is high. |
+| What is positive? | It combines air quality, heat, shadows and building data in one 3D view. The layers are easy to switch on and off. The time slider shows change over time, and the story guide helps new users. The sensors can be filtered by source and size, which makes them easier to read. |
+| What would you have done differently? | I would state the goal and target users on the page. I would explain terms like WBGT, UHI, LTB and UTB, and show where the data comes from and how often it is updated. |
+| Who are the target audience and stakeholders? | The audience is city officials and planners, and later citizens, businesses and researchers. The stakeholders are the GATE Institute, Sofia Municipality and Sofiaplan. |
+| How are outcomes measured? | No success measures are published. The project is described through milestones, such as building the 3D model and adding the air quality data. I would add the number of users and feedback from city officials. |
 
 ## 1. Decision Making
 
