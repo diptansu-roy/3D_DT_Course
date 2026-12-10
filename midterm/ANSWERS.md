@@ -169,11 +169,9 @@ https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/Flowchart
 
 ### 4.1 UI mockup
 
-Create the mockup by hand, in Figma or with a similar tool, and save an image in `figures/`.
+UI mockup of the Digital Twin
 
-<!-- Uncomment and update this line to show your image:
-![UI mockup of the Digital Twin](figures/ui-mockup.png)
--->
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/UI%20mockup%20demo%202.png
 
 ### 4.2 User interaction and expected outcomes
 
