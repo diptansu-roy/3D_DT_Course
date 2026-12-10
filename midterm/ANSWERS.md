@@ -104,7 +104,7 @@ Define a few SMART indicators. Each indicator must be Specific, Measurable, Achi
 | Current precipitation | Latest precipitation amount for Cologne, with the time of the reading (R3). | mm | Hourly |
 | Air quality index | Latest air quality reading from the nearest measuring station, with the station name and time of the reading (R4). | AQI index value | Hourly (latest available reading) |
 | Upcoming departures per stop | Next departures from a selected bus, tram, metro or train stop, with their destinations and delays (R5). | Departure time and destination | Updated on each stop selection |
-| Available languages | Share of text available in both German and English (R6). | % of text items | Static |
+| Available languages | Share of text available in both German and English (R6). | % of text items | Static (checked before release) |
 
 
 ## 2. Collection and Interactions
