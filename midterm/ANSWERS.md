@@ -52,7 +52,7 @@ Q1. Which attractions are near my current position or a chosen stop, and what ar
 Q2. What is each attraction (history, construction date, significance, visiting information)?
 Q3. What is the weather now (temperature, humidity, precipitation), and is it suitable for outdoor or indoor sights?
 Q4. What is the air quality now?
-Q5. When is the next bus, tram, metro or train from a nearby stop, where is it headed?
+Q5. When is the next bus, tram, metro or train from a nearby stop, where is it headed, is it cancelled/delayed?
 Q6. Can I fit an attraction before my departure? (multi-criteria decision, combining different items)
 
 **Who are your target audience and stakeholders?**
@@ -73,19 +73,19 @@ Top: Has to be completed first. Core part of the twin
 High: Important functionality, shall be completed after top priorities have been attended to
 Low: Least important to the twin's functioning
 
-R1. Navigable 3D Visualisation of the Innenstadt Region (answers Q1, Q2, Q6; Top priority): Ability to explore the Innenstadt region through a 3D representation, including browsing, rotating, zooming and navigating the urban environment. Users should be able to identify popular tourist attractions, historical monuments, museums, buildings and public spaces. At least 15 attractions are covered and can be selected directly in the 3D view.
+R1. Navigable 3D Visualisation of the Innenstadt Region (answers Q1, Q2, Q6; Top priority): Ability to explore the Innenstadt region through a 3D representation, including browsing, rotating, zooming and navigating the urban environment. Users should be able to identify popular tourist attractions, historical monuments, museums, buildings and public spaces.
 Measure: at least 10 attractions can be selected directly in the 3D view.
 
 R2. Information about Tourist Attractions (answers Q2; High priority): Availability of basic information about individual attractions, including their names, historical background, construction dates, cultural significance and purpose. For example, information about the Cologne Cathedral and when it was built.
 Measure: every attraction has the same set of information fields.
 
-R3. Weather Information (answers Q3,Q6; High priority): Availability of near real-time weather information for Cologne, including current temperature (in Celsius), humidity (in %) and precipitation (in mm), refreshed at least every 30 minutes with the time of the reading shown. This is important because the weather decides whether outdoor or indoor sights are suitable, which is central to the final decision.
+R3. Weather Information (answers Q3,Q6; High priority): Availability of near real-time weather information and weather warnings for Cologne, including current temperature (in Celsius), humidity (in %) and precipitation (in mm), refreshed at least every hour with the time of the reading shown. This is important because the weather decides whether outdoor or indoor sights are suitable, which is central to the final decision.
 Measure: Weather data is refreshed at least every hour, with the time of the reading shown.
 
 R4. Air Quality Information (answers Q4,Q6; Low priority): Users should be able to assess local air quality through available pollution measurements and indicators (AQI Index), with time of the reading shown.
-Measure: Air quality data shows the latest available reading, with the time of the reading.
+Measure: Air quality data shows the latest available reading, station name with the time of the reading.
 
-R5. Public Transport Locations and Timetable Information (answers Q5,Q6; High priority): Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times and relevant service information. It is an important measure because knowing when they can leave is what limits how long a traveller can spend at an attraction.
+R5. Public Transport Locations and Timetable Information (answers Q5,Q6; High priority): Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times, delays and relevant service information. It is an important measure because knowing when they can leave is what limits how long a traveller can spend at an attraction.
 Measure: The next departures are shown for each selected stop with departure time.
 
 R6. Digital Twin Access in German and English (answers all questions; High priority): Option to view the information given by the digital twin in German and English, covering all interface text and attraction information. Language is important because the two user groups are defined by language, and neither can use the twin without it.
@@ -97,11 +97,15 @@ Define a few SMART indicators. Each indicator must be Specific, Measurable, Achi
 
 | Indicator name | Description | Unit of measurement | Frequency |
 | --- | --- | --- | --- |
-| _Example: Shaded sidewalks_ | _Sidewalk in shade at 15:00, measured with a 3D GIS shadow analysis._ | _% of sidewalk length_ | _Monthly_ |
-| _Indicator 1_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
-| _Indicator 2_ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
+| Attractions in the twin | Number of tourist attractions that can be selected in the twin and show their information card (R1, R2). | Count | Static |
+| Attraction information completeness | Share of attractions where all information fields (name, history, construction date, significance) are filled in (R2). | % of attractions | Static |
+| Current temperature | Latest air temperature measured for Cologne, with the time of the reading (R3). | °C | Hourly |
+| Current humidity | Latest relative humidity for Cologne, with the time of the reading (R3). | % | Hourly |
+| Current precipitation | Latest precipitation amount for Cologne, with the time of the reading (R3). | mm | Hourly |
+| Air quality index | Latest air quality reading from the nearest measuring station, with the station name and time of the reading (R4). | AQI index value | Hourly (latest available reading) |
+| Upcoming departures per stop | Next departures from a selected bus, tram, metro or train stop, with their destinations, delays (R5). | Departure time and destination | Updated on each stop selection |
+| Available languages | Share of text available in both German and English (R6). | % of text items | Static |
 
-Add as many indicators as you need.
 
 ## 2. Collection and Interactions
 
@@ -111,9 +115,15 @@ Explain which data you need, whether it is available, and whether it is open sou
 
 | Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
 | --- | --- | --- | --- | --- | --- |
-| _Dataset_ | _Your answer here._ | _Your answer here._ | _Your answer here._ | _Your answer here._ | _Your answer here._ |
+| 3D Mesh of Cologne Innenstadt | 3D Visualisation |Yes | Open Source | Geoportal NRW: https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/3dmesh/3dmesh/  | Download and access locally | 
+| 3D LOD 2 Building Data of Cologne Innenstadt | Applying mesh to it for 3D Visualisation | Yes | Open source | Geoportal NRW: https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/ | Download and access locally |
+| Hourly weather data of Cologne | To showcase the current weather conditions in the central district | Yes | Open source | InfraNode.dev: https://infranode.dev/en/data/weather-api/| API call |
+| Hourly weather warning data for Cologne | To add weather warnings in the digital twin | Yes | Open source | InfraNode.dev: https://infranode.dev/en/data/weather-warnings-api/ | API call |
+| Air quality data for Cologne | To show the air quality in the district in the twin | Yes | Open source | InfraNode.dev: https://infranode.dev/en/data/air-quality-api/ | API call |
+| Train/Tram/Bus/Metro stop and schedule data for Cologne | To show the various public transport stops and their schedules | Yes | Open source | InfraNode.dev: https://infranode.dev/en/data/public-transport-api/ | API call |
+| 
 
-Add as many datasets as you need.
+
 
 ## 3. Process and Analysis
 
