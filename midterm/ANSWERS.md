@@ -13,11 +13,11 @@ https://www.dz.nrw.de/?lang=en
 | Question | Answer |
 | --- | --- |
 | What is the goal of the Digital Twin? | The Digital Twin of North Rhine - Westphalia showcases the province in 3D along with data integrated from several departments and institutions of the provincial government. The twin has the capability of showcasing the 3D renderings along with the cadastral map, locations of public infrastructure and administrative boundaries. The base map upon which the 3D structures lies can also be changed from a variety provided by ESRI. To visualise, one can also add their 3d objects and drawings onto the digital twin. |
-| What questions can it answer? | _Your answer here._ |
-| What is positive? | _Your answer here._ |
-| What would you have done differently? | _Your answer here._ |
-| Who are the target audience and stakeholders? | _Your answer here._ |
-| How are outcomes measured? | _Your answer here._ |
+| What questions can it answer? | It can show which buildings and infrastructure are in a chosen area and how high or steep the ground is along a line. It can also show which roads and water sources are near a forest fire. It can be used by researchers, emergency services and a common citizen. |
+| What is positive? | It is free and covers all of NRW. It uses official open data, so the data can be trusted and is updated regularly. It is easy to use without GIS knowledge. Other organisations can build their own twins on top of it. Users can also add their own 3D objects and drawings. |
+| What would you have done differently? | I would explain the goals and target users more clearly on the portal. I would also publish how many people use it. I would add more uses for ordinary people, such as tourism, transportation lines, weather etc. |
+| Who are the target audience and stakeholders? | The audience is researchers, common users, emergency services and city and state administrations. The stakeholders are the NRW Ministry of the Interior, IT.NRW and con terra, and Geobasis NRW. |
+| How are outcomes measured? | No success measures or user numbers are published. The outcomes can be judged by the goals of the project: whether all of NRW is covered, whether the 3D data is updated regularly, whether people without GIS knowledge can use it, and whether emergency services can make situation pictures quickly. |
 
 ### Example 2: _name of the Digital Twin_
 
