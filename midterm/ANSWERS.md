@@ -49,10 +49,15 @@ Existing tools each cover only part of this: Google Maps/Bing Maps show attracti
 **What questions can your Digital Twin answer?**
 
 Q1. Which attractions are near my current position or a chosen stop, and what are they?
+
 Q2. What is each attraction (history, construction date, significance)?
+
 Q3. What is the weather now (temperature, humidity, precipitation), and is it suitable for outdoor or indoor sights?
+
 Q4. When is the next bus, tram, metro or train from a nearby stop, where is it headed, is it delayed?
+
 Q5. Can I fit an attraction before my departure? (multi-criteria decision, combining different items)
+
 
 **Who are your target audience and stakeholders?**
 
