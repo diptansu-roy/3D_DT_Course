@@ -44,7 +44,7 @@ This digital twin aims to help German and foreign tourists navigate and explore 
 
 The combination of near real time API data and 3d representation will allow tourists to plan their outings in the district, become more aware about the monuments, know what to wear and carry based on the local temperature, weather and air quality and finally identify and access the nearest appropriate public transport stop such as the Cologne central station. Rather than consulting multiple information sources, users will be able to access relevant information within a single interactive environment. 
 
-Existing tools each cover only part of this: map apps show attractions as flat pins, and transport and weather live in separate apps. They don't show what a building looks like, how far apart places are, or how weather and departure times affect what is worth visiting. The 3D view lets first-time visitors recognise landmarks and judge distances at a glance, while the live data tells them whether a visit fits before their departure.
+Existing tools each cover only part of this: Google Maps/Bing Maps show attractions as flat pins, transport in Deutsche Bahn or KVB and weather as another widget live in separate apps. They don't show what a building looks like, how far apart places are, or how weather and departure times affect what is worth visiting. The 3D view lets first-time visitors recognise landmarks and judge distances at a glance, while the live data tells them whether a visit fits before their departure.
 
 **What questions can your Digital Twin answer?**
 
@@ -52,7 +52,7 @@ Q1. Which attractions are near my current position or a chosen stop, and what ar
 Q2. What is each attraction (history, construction date, significance, visiting information)?
 Q3. What is the weather now (temperature, humidity, precipitation), and is it suitable for outdoor or indoor sights?
 Q4. What is the air quality now?
-Q5. When is the next bus, tram, metro or train from a nearby stop, where is it headed, is it cancelled/delayed?
+Q5. When is the next bus, tram, metro or train from a nearby stop, where is it headed, is it delayed?
 Q6. Can I fit an attraction before my departure? (multi-criteria decision, combining different items)
 
 **Who are your target audience and stakeholders?**
@@ -80,13 +80,13 @@ R2. Information about Tourist Attractions (answers Q2; High priority): Availabil
 Measure: every attraction has the same set of information fields.
 
 R3. Weather Information (answers Q3,Q6; High priority): Availability of near real-time weather information and weather warnings for Cologne, including current temperature (in Celsius), humidity (in %) and precipitation (in mm), refreshed at least every hour with the time of the reading shown. This is important because the weather decides whether outdoor or indoor sights are suitable, which is central to the final decision.
-Measure: Weather data is refreshed at least every hour, with the time of the reading shown.
+Measure: Weather data is refreshed at least every hour, with the time of the reading shown. Weather warnings if any are also shown.
 
 R4. Air Quality Information (answers Q4,Q6; Low priority): Users should be able to assess local air quality through available pollution measurements and indicators (AQI Index), with time of the reading shown.
 Measure: Air quality data shows the latest available reading, station name with the time of the reading.
 
 R5. Public Transport Locations and Timetable Information (answers Q5,Q6; High priority): Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times, delays and relevant service information. It is an important measure because knowing when they can leave is what limits how long a traveller can spend at an attraction.
-Measure: The next departures are shown for each selected stop with departure time.
+Measure: The next departures are shown for each selected stop with departure time, with delays.
 
 R6. Digital Twin Access in German and English (answers all questions; High priority): Option to view the information given by the digital twin in German and English, covering all interface text and attraction information. Language is important because the two user groups are defined by language, and neither can use the twin without it.
 Measure: All interface text and attraction information is available in both languages.
@@ -97,13 +97,13 @@ Define a few SMART indicators. Each indicator must be Specific, Measurable, Achi
 
 | Indicator name | Description | Unit of measurement | Frequency |
 | --- | --- | --- | --- |
-| Attractions in the twin | Number of tourist attractions that can be selected in the twin and show their information card (R1, R2). | Count | Static |
-| Attraction information completeness | Share of attractions where all information fields (name, history, construction date, significance) are filled in (R2). | % of attractions | Static |
+| Attractions in the twin | Number of tourist attractions that can be selected in the twin and show their information card (R1, R2). | Count | Static (checked before release) |
+| Attraction information completeness | Share of attractions where all information fields (name, history, construction date, significance) are filled in (R2). | % of attractions | Static (checked before release) |
 | Current temperature | Latest air temperature measured for Cologne, with the time of the reading (R3). | °C | Hourly |
 | Current humidity | Latest relative humidity for Cologne, with the time of the reading (R3). | % | Hourly |
 | Current precipitation | Latest precipitation amount for Cologne, with the time of the reading (R3). | mm | Hourly |
 | Air quality index | Latest air quality reading from the nearest measuring station, with the station name and time of the reading (R4). | AQI index value | Hourly (latest available reading) |
-| Upcoming departures per stop | Next departures from a selected bus, tram, metro or train stop, with their destinations, delays (R5). | Departure time and destination | Updated on each stop selection |
+| Upcoming departures per stop | Next departures from a selected bus, tram, metro or train stop, with their destinations and delays (R5). | Departure time and destination | Updated on each stop selection |
 | Available languages | Share of text available in both German and English (R6). | % of text items | Static |
 
 
@@ -122,6 +122,7 @@ Explain which data you need, whether it is available, and whether it is open sou
 | Public transport stops of Köln | Show stops in the 3D view (R5) | Yes | Open data. Based on DELFI GTFS, licence CC BY 4.0 [check]. May be shared with attribution. | DELFI, via InfraNode: https://infranode.dev/en/api/getCityTransit/ | API call (JSON), filtered to stops inside Innenstadt |
 | Live departures, destinations and delays per stop | Next departures (R5) | Partly: live data for the central station, per-stop coverage to be checked | Open data. Source DB Timetables, GTFS-RT and transit associations. Licence CC BY 4.0 or association-specific [check per source]. | InfraNode: https://infranode.dev/en/data/public-transport-api/ | API call (JSON). If live data is unavailable for a stop, show scheduled departures |
 | Hourly weather (temperature, humidity, precipitation) | Current weather (R3) | Yes | Open data. Source DWD, via Bright Sky. DWD open data licence [check], attribution required. May be shared. | InfraNode: https://infranode.dev/en/data/weather-api/ | API call (JSON), refreshed hourly |
+| Hourly weather warnings for Köln | Show official warnings (R3) | Yes | Open data. Source DWD, licence [check], attribution required. | InfraNode: https://infranode.dev/en/data/weather-warnings-api/ | API call (JSON), refreshed hourly |
 | Air quality for Cologne | Current air quality (R4) | Yes | Open data. Source Umweltbundesamt (UBA). Licence [check], attribution required. | InfraNode: https://infranode.dev/en/data/air-quality-api/ | API call (JSON), latest reading with station and time |
 
 
@@ -130,11 +131,21 @@ Explain which data you need, whether it is available, and whether it is open sou
 
 ### 3.1 How can the data interact with each other?
 
-_Your answer here._
+All the data is linked through location or time. The attraction data and the LoD2 buildings are joined together. Each attraction's coordinates are matched to the building data that contains them, so the building ID can be used to highlight and select it in the 3D view and to show its information card (R1, R2). The photo-textured mesh is the visual layer, and the LoD2 buildings provide the identifiers and outlines.
+
+Public transport stops and attractions are linked by distance: for a selected stop, the attractions within walking distance are found, and the stop's next departures are shown next to them (R5). The current weather and weather warnings are linked to the attractions by their type so that users can see which places suit the conditions (R3). Air quality is shown as a separate city-level indicator to determine whether users have to wear a mask etc (R4).
+
+Together, the stop's next departure, the distance to an attraction and the current weather let a user judge whether a visit fits before they leave. All live data carries a timestamp, so that users can see how recent each reading is.
 
 ### 3.2 How can you process the data?
 
-_Your answer here._
+1. **Prepare the 3D data:** Download the mesh and LoD2 tiles that cover Innenstadt, clip them to the district boundary, and convert them to a web format (3D Tiles) to display in the browser
+2. **Build the attraction dataset:** Choose about 10 attractions, collect their coordinates and descriptions, write them in German and English, and store them in one GeoJSON file. Each attraction is linked to its LoD2 building ID.
+3. **Prepare the stops:** Download the public transport stops and keep only those inside the Innenstadt boundary.
+4. **Fetch live data:** Weather, warnings, air quality and departures are taken from the APIs when user requests and at regular intervals (hourly for weather and air quality, and on each stop selection for departures). Each response is reduced to the fields the interface needs, with its timestamp.
+5. **Handle missing data:** if a live source fails, the twin shows the last reading with its time, or scheduled departures.
+6. **Translate:** all interface text and attraction descriptions are stored in German and English files, and the interface switches between them.
+7. **Show results:** The 3D scene, attraction cards, transport, weather and air quality data are drawn in one web page.
 
 ### 3.3 Flowchart
 
