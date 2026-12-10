@@ -179,8 +179,9 @@ Create the mockup by hand, in Figma or with a similar tool, and save an image in
 
 **How does the user interact with the Digital Twin?**
 
-_Your answer here._
+The tourist opens the Digital Twin in a web browser. It runs locally but is interactive. The user can pan, zoom and rotate the 3D model of Köln-Innenstadt. Attractions appear as name labels on the model, and a scrollable list of attraction cards beside it gives more information. The user compares labels and cards by hand. Selecting a stop shows its departures: live time, destination, delay and platform for trains, and scheduled time and destination for bus, tram and metro. The weather is shown on the page, and the user can switch between German and English.
+
 
 **What are the expected outcomes?**
 
-_Your answer here._
+The tourist gets one place to see the main attractions, the current weather and the nearby public transport departures, instead of using several separate websites. At least 10 attractions are labelled on the map and described in German and English. Live data is shown with its timestamp, and if a source fails, the last reading is shown with its time. The result is a working local prototype that combines open data into one tourist-oriented Digital Twin.
