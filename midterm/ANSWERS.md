@@ -7,7 +7,7 @@
 
 ### Example 1: Digital Twin North Rhine - Westphalia
 
-**Link for access:** _URL_
+**Link for access:**
 https://www.dz.nrw.de/?lang=en
 
 | Question | Answer |
