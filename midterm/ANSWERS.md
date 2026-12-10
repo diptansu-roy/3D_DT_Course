@@ -146,11 +146,9 @@ Together, the stop's next departure, the distance to an attraction and the curre
 
 ### 3.3 Flowchart
 
-Show the relationships and processes that need to occur in your Digital Twin. Save an image in `figures/` or write the flowchart in [Mermaid](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams).
+Show the relationships and processes that need to occur in your Digital Twin.
 
-<!-- Uncomment and update this line to show your image:
-![Flowchart of the Digital Twin](figures/flowchart.png)
--->
+[Flowchart of the Digital Twin]:https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/Flowchart%20for%20architecture.png
 
 ### 3.4 Methods and tools
 
