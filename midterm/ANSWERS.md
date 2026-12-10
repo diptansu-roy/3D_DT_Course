@@ -75,9 +75,10 @@ Add one row for each stakeholder.
 _Note_: this is not related to the performance of the Digital Twin nor to the quality of your work. Think of what are the users expectations and what are the things they want to see in the Digital Twin.
 
 Priority Levels:
+
 Top: Has to be completed first. Core part of the twin
+
 High: Important functionality, shall be completed after top priorities have been attended to
-Low: Least important to the twin's functioning
 
 R1. Navigable 3D Visualisation of the Innenstadt Region (answers Q1, Q2, Q5; Top priority): Ability to explore the Innenstadt region through a 3D representation, including browsing, rotating, zooming and navigating the urban environment. Users should be able to identify popular tourist attractions, historical monuments, museums, buildings and public spaces.
 Measure: At least 10 attractions are marked on the map and listed in a side panel.
