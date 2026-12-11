@@ -3,7 +3,7 @@
 ### LIST OF EXERCISES
 
 **Student name:** Diptansu Roy
-**Date:** _submission date_
+**Date:** 15th December, 2026
 
 The exercises count for 5% of the final grade (results 2% + reflection 3%). Completing the other track as well gives a bonus of +2%.
 
