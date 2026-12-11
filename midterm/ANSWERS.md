@@ -136,6 +136,8 @@ Explain which data you need, whether it is available, and whether it is open sou
 
 ### 2.2 Architecture
 
+Architecture for project:
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/architecture%20for%20midterm.png
 
 
 **Why this architecture:**
