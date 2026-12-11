@@ -123,7 +123,7 @@ Explain which data you need, whether it is available, and whether it is open sou
 | Data needed | Purpose in the Digital Twin | Available? (yes / no / partly) | Open source or proprietary | Source and link | How you will collect or access it |
 | --- | --- | --- | --- | --- | --- |
 | 3D textured mesh of Cologne Innenstadt (SLPK file) | Photo-real 3D visualisation (R1) | Yes | Open data. Geobasis NRW provides this data under the Data License Germany - Zero - Version 2.0 ; any use is permitted without restrictions or conditions. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/3dmesh/3dmesh/ | Download, clip to boundary and run locally|
-| 3D LoD2 building data of Innenstadt (IJS file) | Building outlines and ID, so the 3D mesh sits on it and the labels attach to something in the 3D view (R1, R2) | Yes | Open data. Licence: Geobasis NRW provides this data under the Data License Germany - Zero - Version 2.0 ; any use is permitted without restrictions or conditions. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/ | Download the 1 km CityGML tiles covering Innenstadt, then clip to the district boundary |
+| 3D LoD2 building data of Innenstadt (CityGML file) | Building outlines and ID, so the 3D mesh sits on it and the labels attach to something in the 3D view (R1, R2) | Yes | Open data. Licence: Geobasis NRW provides this data under the Data License Germany - Zero - Version 2.0 ; any use is permitted without restrictions or conditions. | Geobasis NRW: https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/ | Download the 1 km CityGML tiles covering Innenstadt, then clip to the district boundary |
 | Innenstadt district boundary (.shp file) | Limits the model and data to the study area (R1) | Yes | Open data. Licence: Data License Germany – Zero – Version 2.0 Any use is permitted without restrictions or conditions.| City of Cologne open data (Stadtbezirke, shapefile, UTM 32N), via Open.NRW: https://ckan.open.nrw.de/dataset/stadtbezirke-koln-k | Download the shapefile and select the Innenstadt polygon in GIS software |
 | Attraction names, locations and descriptions | Attraction cards (R2) | Yes | Open data. Licence: Wikidata is CC0, Wikipedia text is CC BY-SA 4.0 | Wikidata and Wikipedia: https://www.wikidata.org and https://www.wikipedia.org/| Choose about 10 attractions and collect the facts into one GeoJSON file. Write short descriptions in German and English with text from both websites. |
 | Rail stations of Cologne | Identify the rail stations in Innenstadt and link each to its departure (R4) | Yes | Open data. Source Deutsche Bahn StaDa, licence CC BY 4.0. May be shared with attribution. | DB StaDa, via InfraNode: https://infranode.dev/en/api/getCityStations/ | API call (JSON)|
@@ -134,6 +134,12 @@ Explain which data you need, whether it is available, and whether it is open sou
 
 **Large data access**: Large files not uploadable to github shall be shared via GoogleDrive.
 
+### 2.2 Architecture
+
+
+
+**Why this architecture:**
+The Digital Twin is built as a simple local system, prepared files, locally hosted and one web page. The 3D data is used as Geobasis NRW publishes it (SLPK, I3S) and is served by a local I3S server, so no conversion is needed. The attractions, stops and scheduled timetable are small files that I prepare once with QGIS and Python, and live train and weather data are requested when needed from one keyless API. This fits the user, a tourist who needs one interactive page, and the project, which covers one district and has a time constraint. A database with a server (for example PostGIS with an OGC API) would allow queries and sharing, but it needs more setup and my data is small and mostly read-only. A fully server based web service would be easier to reach for others, but it needs hosting and accounts, and I decided to keep the twin local for the prototype.
 
 ## 3. Process and Analysis
 
@@ -157,6 +163,8 @@ Together, the stop's next departure, the distance to an attraction and the curre
 8. Translate: All interface text and attraction descriptions are stored in German and English files, and the interface switches between them.
 9. Show results: The 3D scene with the attraction labels, a separate scrollable list of attraction cards, the stops, departures and weather are drawn in one web page, which runs locally.
 
+**3D representation:** 
+The twin uses two 3D layers. The main layer is a photorealistic textured mesh, which looks like the buildings, real streets, facades and the monuments. It has very high detail and is appealing for tourists, who need to recognise landmarks. The mesh is one surface without separate buildings, so it does not have an LoD level. The second layer is LoD2 building data, which has the shape, roof form and height of each building as a separate object. It is a simple and open model that can be used with the mesh for labelling and works as a fallback if the mesh does not load. A higher level of detail (LoD3) or building interiors are not needed, because tourists only need to see and recognise the buildings from outside, and this data is not open for the area. LoD 1 is too low for a digital twin focused on visuals for tourists. The government of North Rhine-Westphalia offers LoD 2 level building data to use without any hinderances, further adding to the decision to use LoD2.
 ### 3.3 Flowchart
 
 Show the relationships and processes that need to occur in your Digital Twin.
