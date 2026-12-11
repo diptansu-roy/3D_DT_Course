@@ -167,6 +167,7 @@ Together, the stop's next departure, the distance to an attraction and the curre
 
 **3D representation:** 
 The twin uses two 3D layers. The main layer is a photorealistic textured mesh, which looks like the buildings, real streets, facades and the monuments. It has very high detail and is appealing for tourists, who need to recognise landmarks. The mesh is one surface without separate buildings, so it does not have an LoD level. The second layer is LoD2 building data, which has the shape, roof form and height of each building as a separate object. It is a simple and open model that can be used with the mesh for labelling and works as a fallback if the mesh does not load. A higher level of detail (LoD3) or building interiors are not needed, because tourists only need to see and recognise the buildings from outside, and this data is not open for the area. LoD 1 is too low for a digital twin focused on visuals for tourists. The government of North Rhine-Westphalia offers LoD 2 level building data to use without any hinderances, further adding to the decision to use LoD2.
+
 ### 3.3 Flowchart
 
 Show the relationships and processes that need to occur in your Digital Twin.
@@ -189,6 +190,18 @@ https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/flowchart
 | 8. Translate | Keep all interface text and attraction descriptions in German and English files, and switch between them with a button. | JSON files, JavaScript | Simple application |
 | 9. Show the results | Draw the 3D scene with the attraction labels, a separate scrollable list of attraction cards, the stops, departures and weather in one web page. The page and data are stored in my computer. | CesiumJS, HTML and JavaScript, Python | CesiumJS is free and runs in the browser, so the twin is interactive without installing anything.|
 
+### 3.5 Work plan
+
+| Week | Tasks | Risk and fallback |
+| --- | --- | --- |
+| 1 (17–23 Dec) | Set up the GitHub folders. Download the mesh and LoD2 files. Start the I3S server and load the layers in CesiumJS. | The I3S layers do not load in CesiumJS. Fallback: use the ArcGIS Maps SDK for JavaScript scene layer, or show only LoD2 buildings |
+| 2 (24–30 Dec) | Finish the 3D scene: clip to the Innenstadt, test navigation and take screenshots. Start the attraction file (small part): choose about 10 attractions and collect their facts in English. | The German text or the German/English switch does not work. Fallback: do the twin in English only |
+| 3 (31 Dec–6 Jan) | Translate the attraction texts into German with a translation tool and check them. Draw the name labels on the 3D scene. Prepare the stops, run the Python script on the VRS timetable, and show the stops as markers. | The VRS file is large or has a different structure. Fallback: use only a few lines and stops |
+| 4 (7–13 Jan) | Add the live train departures and weather, the timestamp and the missing-data handling. Add the attraction list, scheduled departures and the German/English switch. | The live API fails, or a field such as platform or precipitation is missing. Fallback: show the last reading, or a saved example response, and mark the field as not available |
+| 5–6 (14–29 Jan) | Test the whole page, fix bugs, record the demo video and prepare the presentation (22 Jan). | Late bugs. Fallback: show the finished parts and document what is missing |
+
+Commiting to GHithub whenever I make progress. Taking screenshots while building, so that the final documentation can be written from them.
+
 ## 4. Insights
 
 ### 4.1 UI mockup
@@ -207,3 +220,45 @@ The tourist opens the Digital Twin in a web browser. It runs locally but is inte
 **What are the expected outcomes?**
 
 The tourist gets one place to see the main attractions, the current weather and the nearby public transport departures, instead of using several separate websites. At least 10 attractions are labelled on the map and described in German and English. Live data is shown with its timestamp, and if a source fails, the last reading is shown with its time. The result is a working local prototype that combines open data into one tourist-oriented Digital Twin.
+
+## 5. References
+
+Biljecki, F., Ledoux, H., & Stoter, J. (2016). An improved LOD specification for 3D building models. *Computers, Environment and Urban Systems, 59*, 25–37.
+
+Butler, H., Daly, M., Doyle, A., Gillies, S., Hagen, S., & Schaub, T. (2016). *The GeoJSON format* (RFC 7946). Internet Engineering Task Force. https://doi.org/10.17487/RFC7946
+
+DELFI e.V. (n.d.). *DELFI GTFS public transport stops* [Data set]. InfraNode. https://infranode.dev/en/api/getCityTransit/
+
+Deutsche Bahn. (n.d.-a). *StaDa station data* [Data set]. InfraNode. https://infranode.dev/en/api/getCityStations/
+
+Deutsche Bahn. (n.d.-b). *Timetables: Station departures* [Data set]. InfraNode. https://infranode.dev/en/api/getStationDepartures/
+
+Deutscher Wetterdienst. (n.d.). *Hourly weather data* [Data set]. InfraNode. https://infranode.dev/en/data/weather-api/
+
+Elsner, C. (2025, September 5). *3D-Mesh – Geobasisdaten als Datengrundlage für Digitale Zwillinge* [Conference presentation]. Tag der Geoinformation, Potsdam, Germany. https://geobasis-bb.de/sixcms/media.php/9/TdG_2025_03_Digitale-Zwillinge_Elsner-NRW.pdf
+
+GATE Institute. (n.d.). *3D city model of Sofia* [Web application]. City Lab. Retrieved December 10, 2026, from https://citylab.gate-ai.eu/3d-city-model/
+
+Geobasis NRW. (n.d.-a). *3D-Mesh* [Data set]. OpenGeodata.NRW. https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/3dmesh/3dmesh/
+
+Geobasis NRW. (n.d.-b). *3D-Gebäudemodelle LoD2 (CityGML)* [Data set]. OpenGeodata.NRW. https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/
+
+InfraNode. (n.d.-a). *Public transport API*. Retrieved December 10, 2026, from https://infranode.dev/en/data/public-transport-api/
+
+InfraNode. (n.d.-b). *Weather API*. Retrieved December 10, 2026, from https://infranode.dev/en/data/weather-api/
+
+Ministerium des Innern des Landes Nordrhein-Westfalen. (n.d.). *Digital Twin NRW*. Retrieved December 10, 2026, from https://www.dz.nrw.de/?lang=en
+
+Sandmann, S. (2024, June 5). *Digitale Zwillinge in NRW* [Presentation]. Ministerium des Innern des Landes Nordrhein-Westfalen. https://www.geosn.sachsen.de/download/05%20Aktuelles_Veranstaltungen/05_Stefan_Sandmann_NRW_Digitale_Zwillinge_in_NRW.pdf
+
+Stadt Köln. (n.d.). *Stadtbezirke Köln* [Data set]. Open.NRW. https://ckan.open.nrw.de/dataset/stadtbezirke-koln-k
+
+Vassilev, V., Sowinski-Mydlarz, V., Mariyanayagam, D., Petrova-Antonova, D., Marinov, E., Hristov, P. O., Bali, T., Radu, S., Nakarmi, S., & Rabka, M. (n.d.). *Towards first urban data space in Bulgaria* [Manuscript]. London Metropolitan University Repository. https://repository.londonmet.ac.uk/7856/1/VV-32-Towards%20First%20Urban%20Data%20Space%20in%20Bulgaria.pdf
+
+Verkehrsverbund Rhein-Sieg. (n.d.). *VRS Verkehrsdaten (GTFS)* [Data set]. Offene Daten Köln. https://offenedaten-koeln.de/dataset/vrs-verkehrsdaten-gtfs
+
+Wikidata. (n.d.). https://www.wikidata.org
+
+Wikipedia. (n.d.). https://www.wikipedia.org
+
+Yovchev, E. (2020, November 3). Everything you need to know about the first city digital twin in Bulgaria. *Trending Topics*. https://www.trendingtopics.eu/everything-you-need-to-know-about-the-first-digital-twin-in-bulgaria/
