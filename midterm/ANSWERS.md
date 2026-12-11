@@ -42,9 +42,9 @@ https://citylab.gate-ai.eu/3d-city-model/
 
 **What is your Digital Twin goal?**
 
-This digital twin aims to help German and foreign tourists navigate and explore the central district of 'Koln-Innenstadt' in the city of Cologne, which has most of the medieval and ancient tourist attractions of the city. The digital twin will have a photo-real 3D representation of the district (mesh + building data), allowing users to easily identify and navigate the various monuments, museums, spaces and buildings in the region. Some basic information about the monuments, museums and other tourist attractions is also provided. Along with 3D representation, the twin will also incorporate near real-time weather and public transport timetable data via open APIs to help the user know the current temperature, humidity and where the nearby bus, tram, metro and train stations are, examine their destinations and access upcoming departure times.
+This digital twin aims to help German and foreign tourists navigate and explore the central district of 'Koln-Innenstadt' in the city of Cologne, which has most of the medieval and ancient tourist attractions of the city. The digital twin will have a photo-real 3D representation of the district (mesh + building data), allowing users to easily identify and navigate the various monuments, museums, spaces and buildings in the region. Some basic information about the attractions are also provided. Along with 3D representation, the twin will also incorporate near real-time weather and public transport timetable data via open APIs to help the user know the current temperature, humidity and where the nearby bus, tram, metro and train stations are, examine their destinations and access upcoming departure times.
 
-The combination of near real time API data and 3d representation will allow tourists to plan their outings in the district, become more aware about the monuments, know what to wear and carry based on the local temperature, weather and finally identify and access the nearest appropriate public transport stop such as the Cologne central station. Rather than consulting multiple information sources, users will be able to access relevant information within a single interactive environment. 
+The combination of APIs and 3D models will allow tourists to plan their outings in the district, become more aware about the monuments, know what to wear and carry based on the local temperature, weather and finally identify and access the nearest appropriate public transport stop such as the Cologne central station. Users will be able to access all this information within a single interactive environment. 
 
 Existing tools each cover only part of this: Google Maps/Bing Maps show attractions as flat pins, transport in Deutsche Bahn or KVB and weather as another widget live in separate apps. They don't show what a building looks like, how far apart places are, or how weather and departure times affect what is worth visiting. The 3D view lets first-time visitors recognise landmarks and judge distances at a glance, while the live data tells them whether a visit fits before their departure.
 
@@ -71,32 +71,26 @@ Add one row for each stakeholder.
 
 | Stakeholder | Who are they? | What would make them happy? | What do they demand from a Digital Twin? | Geoinformation literacy (low / medium / high) | Domain knowledge of the theme (low / medium / high) |
 | --- | --- | --- | --- | --- | --- |
-| German tourists visiting Cologne (short stays) |Individuals who reside in Germany but outside Cologne or North Rhine - Westphalia, and are visiting Cologne for tourism | To easily navigate and be aware of the various places to visit in the Innenstadt district; have local weather and public transport information shown together for easy planning in German. For example, knowing when their train leaves from the central station and that it shall rain around that time will help them decide on an indoor attraction to visit near the station before the train leaves | Good UI and UX design for simple operability, short loading times, readable text, option to view the information in German| Low: Casual users who may or may not have a Geoinformation background | Low: Casual users with high turnover rates and limited number of uses per user |
-| Foreign tourists visiting Cologne (short stays) | Visitors from outside the city, e.g. a first-time visitor staying one night, with a connection to catch | To be able to have access to weather, public transport information needed by tourists (such as when does my bus leave? Will it rain today? etc.) in one convenient place and have the option to access it in English. Being able to find attractions and the next departure without reading German signs or timetables, and having terms like "Hbf" and "Gleis" explained. | A simple tool where they can explore the Innenstadt region digitally before/while visiting it whilst being aware of external factors like train delays, weather etc. Not too complicated to navigate (Simple UI and Polished UX) | Low: Tourists are casual users and may/may not possess Geo-information literacy | Low: Tourists across the world have vastly different backgrounds and will use the tool a limited number of times per user. Low domain knowledge of digital twins is expected.
+| German tourists visiting Cologne (short stays) | Germans visiting from outside Cologne | To easily navigate and be aware of the various places to visit in the Innenstadt district; have local weather and public transport information shown together for easy planning in German. For example, Is it very cold outside? Can I visit a museum near the central station before my train departs? | Good UI and UX design for simple operability, short loading times, readable text, option to view the information in German| Low: Casual users who may/may not have a Geoinformation background | Low: Casual users with high turnover rates and limited number of uses per user |
+| Foreign tourists visiting Cologne (short stays) | Foreign tourists visiting from outside Germany | To be able to have access to weather, public transport information needed by tourists (Which bus goes to Heutmarkt?) in one convenient place and have the option to access it in English without reading German signs or timetables. | A simple tool where they can explore the Innenstadt region digitally before/while visiting it whilst being aware of external factors like train delays, weather etc. Not too complicated to navigate (Simple UI and Polished UX) | Low: Tourists are casual users and may/may not possess Geo-information literacy | Low: Tourists across the world have vastly different backgrounds and will use the tool a limited number of times per user. Low domain knowledge of digital twins is expected.
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
 _Note_: this is not related to the performance of the Digital Twin nor to the quality of your work. Think of what are the users expectations and what are the things they want to see in the Digital Twin.
 
-Priority Levels:
-
-Top: Has to be completed first. Core part of the twin
-
-High: Important functionality, shall be completed after top priorities have been attended to
-
-R1. Navigable 3D Visualisation of the Innenstadt Region (answers Q1, Q2, Q5; Top priority): Ability to explore the Innenstadt region through a 3D representation, including browsing, rotating, zooming and navigating the urban environment. Users should be able to identify popular tourist attractions, historical monuments, museums, buildings and public spaces.
+R1. Navigable 3D Visualisation of the Innenstadt Region (answers Q1, Q2, Q5): Ability to explore the Innenstadt region through a 3D representation, including browsing, rotating, zooming and navigating the urban environment. Users should be able to identify popular tourist attractions, historical monuments, museums, buildings and public spaces.
 Measure: At least 10 attractions are marked on the map and listed in a side panel.
 
-R2. Information about Tourist Attractions (answers Q2; High priority): Availability of basic information about individual attractions, including their names, historical background, construction dates, cultural significance and purpose. For example, information about the Cologne Cathedral and when it was built.
+R2. Information about Tourist Attractions (answers Q2): Availability of basic information about individual attractions, including their names, historical background, construction dates, cultural significance and purpose. For example, information about the Cologne Cathedral and when it was built.
 Measure: Every attraction has the same set of information fields. The information is shown as cards in a side list that users can scroll and browse.
 
-R3. Weather Information (answers Q3,Q5; High priority): Availability of near real-time weather information for Cologne, including current temperature (in Celsius), humidity (in %) and precipitation (in mm), refreshed at least every hour with the time of the reading shown. This is important because the weather helps the tourists decide what to wear and carry, and whether to go out now.
+R3. Weather Information (answers Q3,Q5): Availability of near real-time weather information for Cologne, including current temperature (in Celsius), humidity (in %) and precipitation (in mm), refreshed at least every hour with the time of the reading shown. This is important because the weather helps the tourists decide what to wear and carry, and whether to go out now.
 Measure: Weather data is refreshed at least every hour, with the time of the reading shown. 
 
-R4. Public Transport Locations and Timetable Information (answers Q4, Q5; High priority): Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times, delays and relevant service information. It is important because knowing when they can leave is what limits how long a traveller can spend at an attraction.
-Measure: The next departures are shown for each selected stop. Trains show time, destination, delay and platform. Bus, tram and metro show scheduled time and destination.
+R4. Public Transport Locations and Timetable Information (answers Q4, Q5): Ability to identify nearby bus, tram, metro and railway stations within the Innenstadt region, along with their respective routes and destinations. Users should be able to access upcoming departure times, delays and relevant service information. It is important because knowing when they can leave is what limits how long a traveller can spend at an attraction.
+Measure: The next departures are shown for each stop. Trains show time, destination, delay and platform. Others show scheduled time and destination.
 
-R5. Digital Twin Access in German and English (answers all questions; High priority): Option to view the information given by the digital twin in German and English, covering all interface text and attraction information. Language is important because the two user groups are defined by language, and neither can use the twin without it.
+R5. Digital Twin Access in German and English (answers all questions): Option to view the information given by the digital twin in German and English, covering all interface text and attraction information. Language is important because the two user groups are defined by language, and neither can use the twin without it.
 Measure: All interface text and attraction information is available in both languages.
 
 **How will you measure these outcomes?**
@@ -132,7 +126,7 @@ Explain which data you need, whether it is available, and whether it is open sou
 | Scheduled departure times and destinations for bus, tram and metro | Show the next departure time and destination at each stop (R4) | Yes | Open data. Source VRS timetable (GTFS), licence CC BY 4.0, credit VRS. May be shared with attribution. | VRS, via Offene Daten Köln: https://offenedaten-koeln.de/dataset/vrs-verkehrsdaten-gtfs | Download the GTFS zip, reduce it to Innenstadt stops with a script |
 | Hourly weather (temperature, humidity, precipitation) | Current weather (R3) | Yes | License: DL-DE BY 2.0. Source, license URL and timestamp are included in every API response in the meta and attribution block.| InfraNode: https://infranode.dev/en/data/weather-api/ | API call (JSON), refreshed hourly |
 
-**Large data access**: Large files not uploadable to github shall be shared via GoogleDrive.
+**Large data access**: Large files not uploadable to github shall be shared via Google Drive.
 
 ### 2.2 Architecture
 
@@ -141,7 +135,7 @@ https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/architect
 
 
 **Why this architecture:**
-The Digital Twin is built as a simple local system, prepared files, locally hosted and one web page. The 3D data is used as Geobasis NRW publishes it (SLPK, I3S) and is served by a local I3S server, so no conversion is needed. The attractions, stops and scheduled timetable are small files that I prepare once with QGIS and Python, and live train and weather data are requested when needed from one keyless API. This fits the user, a tourist who needs one interactive page, and the project, which covers one district and has a time constraint. A database with a server (for example PostGIS with an OGC API) would allow queries and sharing, but it needs more setup and my data is small and mostly read-only. A fully server based web service would be easier to reach for others, but it needs hosting and accounts, and I decided to keep the twin local for the prototype.
+The Digital Twin is built and hosted locally, making it as simple as possible. The 3D data is used as Geobasis NRW publishes it (SLPK, I3S) and is hosted on a local I3S server, so no conversion is needed. The attractions, stops and scheduled timetable are small files that are prepared once with QGIS and Python, and live train and weather data are requested when needed from keyless API. This fits the user who needs one interactive page, and the project, which covers one district and has a time constraint. A database with a server would allow queries and sharing, but it needs more setup and the data for this project is small in size. A fully server based web service would be easier to reach for others, but it needs hosting and accounts. Thus, the twin has been hosted locally.
 
 ## 3. Process and Analysis
 
@@ -156,17 +150,17 @@ Together, the stop's next departure, the distance to an attraction and the curre
 ### 3.2 How can you process the data?
 
 1. Prepare the 3D data: Download the mesh and LoD2 scene layer packages (SLPK, I3S) for Innenstadt and display them locally with an I3S server.
-2. Build the attraction dataset: Choose about 10 attractions and collect their name, coordinates, history, construction date and significance. Write the descriptions in German and English and incorporate it into the website.
+2. Build the attraction dataset: At least 10 attractions chosen, and their name, coordinates, history, construction date and significancen collected. Descriptions in German and English for the website.
 3. Label the attractions: Draw each attraction's name as a label on the 3D map at its coordinates. 
 4. Prepare the stops: Download the bus, tram, metro and rail stops and keep only those inside the Innenstadt boundary in a GeoJSON.
-5. Prepare the scheduled timetable: Reduce the VRS timetable to the Innenstadt stops with a Python script, giving the scheduled departure time and destination for bus, tram and metro.
+5. Prepare the scheduled timetable: Reduce the VRS timetable to the Innenstadt stops with a Python script, showing departure times and destinations for bus, tram and metro.
 6. Fetch live data: Train departures (time, destination, delay and platform where available) are requested from the API when a station is selected, and weather is requested hourly. Each response is reduced to the fields the interface needs, with its timestamp.
 7. Handle missing data: If a live source fails, the twin shows the last reading with its time.
-8. Translate: All interface text and attraction descriptions are stored in German and English files, and the interface switches between them.
-9. Show results: The 3D scene with the attraction labels, a separate scrollable list of attraction cards, the stops, departures and weather are drawn in one web page, which runs locally.
+8. Translate: All text is stored in German and English files, and the interface switches between them.
+9. Show results: The locally hosted 3D scene with the labels, list of attraction cards, the stops, departures and weather are drawn in one web page.
 
 **3D representation:** 
-The twin uses two 3D layers. The main layer is a photorealistic textured mesh, which looks like the buildings, real streets, facades and the monuments. It has very high detail and is appealing for tourists, who need to recognise landmarks. The mesh is one surface without separate buildings, so it does not have an LoD level. The second layer is LoD2 building data, which has the shape, roof form and height of each building as a separate object. It is a simple and open model that can be used with the mesh for labelling and works as a fallback if the mesh does not load. A higher level of detail (LoD3) or building interiors are not needed, because tourists only need to see and recognise the buildings from outside, and this data is not open for the area. LoD 1 is too low for a digital twin focused on visuals for tourists. The government of North Rhine-Westphalia offers LoD 2 level building data to use without any hinderances, further adding to the decision to use LoD2.
+The two layers used by the twin are the photorealistic textured mesh and building data. The mesh looks like the buildings, real streets, facades and the monuments. It has very high detail and is appealing for tourists. The mesh is one surface without separate buildings, so it does not have an LoD level. The LoD2 building data has the shape, roof form and height of each building as a separate object. It is a simple and open model that can be used with the mesh for labelling and works as a fallback if the mesh does not load. A higher level of detail (LoD3) or building interiors are not needed, because tourists only need to see and recognise the buildings from outside, and this data is not open for the area. LoD 1 is too low for a digital twin focused on visuals for tourists. The government of North Rhine-Westphalia offers LoD 2 level building data to use without any hinderances, further adding to the decision to use LoD2.
 
 ### 3.3 Flowchart
 
