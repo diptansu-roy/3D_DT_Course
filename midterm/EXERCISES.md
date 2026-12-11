@@ -53,9 +53,7 @@ I was having quite a lot of trouble when fixing the orientation of the 3d bag da
 
 - **How useful is it for your own digital twin? Will you use it in your final?**
 
-This exercise forms the base of creating a digital twin and therefore, it will be very important for my own digital twin model. It taught me how to collect raw data and pre-process it for visualisation.
-
-I will definitely use these steps in my final if I choose to create a digital twin within the Netherlands using 3d Bag and Elevation data.
+My Cologne twin uses NRW data instead of AHN and 3DBAG, but the steps are the same: download the LoD2 tiles that cover the Innenstadt, combine them, clip them to the district boundary and check that the coordinates line up. I will not use AHN or Twinmotion, but yes I will use this workflow in my final.
 
 ### Exercise A2: Making a 2D building plot in QGIS and exporting it to Blender
 
@@ -76,9 +74,7 @@ In this exercise, I created the 2D plot of a new builiding (with exteriors) from
 - **What did you struggle with, and how did you solve it?**
 Since I am quite a novice in working with Blender, I struggled a little when removing the building's faces from the water pool in between. I was also having trouble using the 'Knife Project tool to cut through the section of the building where the water had to pass through. Blender kept on giving me the prompt of 'No other selected objects have wire or boundary edges to use for projection'. To solve both these problems, I carefully went through the steps again and tried to deselect and select the faces I wanted to remove or edit. 
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  For my own digital twin, I will most likely create it in blender. Therefore, any and all exercises using blender gives me an opportunity to use and learn the tools, making me become more familiar with how to efficiently create a model. 
-  
-I may not use the entire workflow of creating a shapefile in QGIS and then exporting to Blender as I prefer using ArcGIS, however I shall definitely use the methods taught to separate faces in Blender.
+I will not model a building in my final, because my twin uses existing NRW data. The QGIS part is useful, though: I will use the same tools to select the Innenstadt polygon from the district boundary, clip the stops to it, and save the results as GeoJSON and GeoPackage. I will not use the Blender steps for separating faces.
 
 ### Exercise A3: Creating a 3D building in Blender
 
@@ -102,7 +98,7 @@ The 3d building I created had a outlet for the water to flow thorugh, windows, d
  This was one of the easier exercises for me so the only thing which i struggled a little with was where to place my cursor when sub dividing or extruding to do it correctly. Sometimes the loop cuts made would be vertical instead of horizontal and so on. However, I dealt with them by simply practicing and having patience.
 
 - **How useful is it for your own digital twin? Will you use it in your final?**
-This exercise is extremely crucial in learning how to make a 3d model, therefore it remains one of the most useful things I shall use for my project. I aim to experiment more with blender to understand the tools better.
+This exercise taught me how a 3D model is built from faces, materials and normals. I will not model a building in my final, because the mesh and the LoD2 data already exist. The only thing I may use is checking face directions, which helps me find out why a building looks broken or missing in the LoD2 layer. Otherwise I will not use it.
 
 ### Exercise A4: Creating a 3D road network from OSM data
 
@@ -127,9 +123,7 @@ I struggled quite a bit with converting the osm data files into shapefiles due t
 
 
 - **How useful is it for your own digital twin? Will you use it in your final?**
-Modelling a road network won't be quite as useful to me as I plan to focus on modelling one building accurately. However, It was quite helpful to learn on how extracting data from OSM works as I will use that for other purposes if not for my final project.
-
-I do not think I shall use road network modelling for my final.
+I will not model roads in my final, because the my study area mesh already shows the streets. Two parts are still useful. First, extracting and filtering OSM data in QGIS is the same kind of work as keeping only the Innenstadt district transport stops in my study. Second, the problem with too many attributes in shapefiles is why my plan stores the stops as GeoJSON and GeoPackage (apart from visualisation), which do not have this limit.
 
 ### Exercise A5: Using Twinmotion to Visualise Data
 
@@ -149,7 +143,7 @@ The most trouble I faced was definitely aligning all the elements together as th
 Being a computationally demanding software, Twinmotion also crashed making me lose some progress. Therefore, I did some of the steps twice and tried to reduce my graphics setting so that the software doesn't crash again.
 
 - **How useful is it for your own digital twin? Will you use it in your final?**
-Twinmotion provides a very flexible and user friendly way to demonstrate your 3d model and I deem it quite useful for my project. I shall definitely use it to showcase my final output, using it to develop more of the background scene and textures.
+I will not use Twinmotion, because my twin is a web page built with CesiumJS. The lesson about alignment is still important: the mesh, the LoD2 buildings and the attraction labels must use the same coordinate system, or they will not line up. For my final video, I will record the web page instead of exporting from Twinmotion.
 
 ---
 
@@ -173,7 +167,7 @@ https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-b/t
 - **What did you struggle with, and how did you solve it?**
  I struggled in several places as the exercise was quite large. Firstly, my code on ecology to extract canopies was not working. I fixed that with the help of an AI LLM agent and my own limited coding skills. Secondly, the QGIS hover to inspect label feature was not working. After several rounds of troubleshooting and restarting I finally got it to work. Very frequently I got lost as to where I am supposed to complete the TODOs and had to parse through the code many times.
 - **How useful is it for your own digital twin? Will you use it in your final?**
-I do not possess great coding skills and haven't worked with web services before this degree, therefore I do not feel confident in using these methods for my own twin. I do not think I shall use programming or API based data gathering.
+This exercise is useful for the data preparation in my project, even if my twin has a different topic. I will use the same methods: Python scripts that filter data by a boundary, join tables by an ID (the stops and the timetable) and reduce a large file to the fields I need. I will also use QGIS to style and label features. I am not confident with coding, so I will keep the scripts short and test them early. Instead of energy, ecology and mobility analysis, my focus lies on weather and public transport data integration.
 
 ### Exercise B2: Sensor data integration
 
@@ -190,4 +184,4 @@ I integrated temperature data of Enschede from a live sensor (RIVM Samen Meten b
 I struggled with the initial environment setup as I had a different version of python installed. I changed the commands and it worked. Secondly, there was an indentation error in the css code which VSCode pointed out and I corrected in the 41st line. Also while creating the initial files inside the sensor folder, every file ended with .txt which I had to remove for them to work as the extensions I had assigned.
 
 - **How useful is it for your own digital twin? Will you use it in your final?**
-Although the focus of my twin is most likely going to be about digital tourism, I do believe basic integration of some sensor data shall be useful (such as temperature/noise etc.) I may use it for my final project.
+This is the most useful exercise for my final as my twin also needs live data in a local web page; i.e. weather and train departures from the InfraNode API instead of a sensor. JavaScript requests the data, reduces it to the fields needed, and shows it with its timestamp. The virtual environment and requirements.txt also help me make my Python script reproducible. I will use this in my final.
