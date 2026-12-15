@@ -187,3 +187,8 @@ I struggled with the initial environment setup as I had a different version of p
 
 - **How useful is it for your own digital twin? Will you use it in your final?**
 This is the most useful exercise for my final as my twin also needs live data in a local web page; i.e. weather and train departures from the InfraNode API instead of a sensor. JavaScript requests the data, reduces it to the fields needed, and shows it with its timestamp. The virtual environment and requirements.txt also help me make my Python script reproducible. I will use this in my final.
+
+## AI Usage Declaration
+
+Artificial Intelligence has been used to help in the development and correction of this exercises answer sheet as per the AI usage policy guidelines.
+Tool Used: Anthropic Claude LLM Sonnet 5.5 Model
