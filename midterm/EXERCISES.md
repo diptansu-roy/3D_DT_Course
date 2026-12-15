@@ -130,7 +130,7 @@ I will not model roads in my final, because the my study area mesh already shows
 **Result**
 
 ![Exercise A5 result]
-https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-a/Exercise%205%20Output%20and%20Videos
+https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/track-a/Exercise%205%20Output%20and%20Videos  
 Exercise 5 visualisation on Twinmotion: https://youtu.be/h5OS1vrxou0  
 Exercise 5 output video: https://youtu.be/WhGHslicR7I  
 
