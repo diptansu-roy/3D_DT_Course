@@ -260,3 +260,4 @@ Yovchev, E. (2020, November 3). Everything you need to know about the first city
 ## 6. AI Usage Declaration
 
 Artificial Intelligence has been used to help in the development and correction of this mid-term answer sheet and figures as per the AI usage policy guidelines.
+Tool Used: Anthropic Claude LLM Sonnet 5.5 Model
