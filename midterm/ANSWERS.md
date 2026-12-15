@@ -256,3 +256,7 @@ Wikidata. (n.d.). https://www.wikidata.org
 Wikipedia. (n.d.). https://www.wikipedia.org
 
 Yovchev, E. (2020, November 3). Everything you need to know about the first city digital twin in Bulgaria. *Trending Topics*. https://www.trendingtopics.eu/everything-you-need-to-know-about-the-first-digital-twin-in-bulgaria/
+
+## 6. AI Usage Declaration
+
+Artificial Intelligence has been used to help in the development and correction of this mid-term answer sheet and figures as per the AI usage policy guidelines.
