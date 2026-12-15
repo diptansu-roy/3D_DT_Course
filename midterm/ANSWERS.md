@@ -208,7 +208,7 @@ https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/UI%20mock
 
 **How does the user interact with the Digital Twin?**
 
-The tourist opens the Digital Twin in a web browser. It runs locally but is interactive. The user can pan, zoom and rotate the 3D model of Köln-Innenstadt. Attractions appear as name labels on the model, and a scrollable list of attraction cards beside it gives more information. The user compares labels and cards by hand. Selecting a stop shows its departures: live time, destination, delay and platform for trains, and scheduled time and destination for bus, tram and metro. The weather is shown on the page, and the user can switch between German and English.
+The tourist opens the Digital Twin in a web browser. It runs locally but is interactive. The user can pan, zoom and rotate the 3D model of the Innenstadt. Attractions appear as name labels on the model, and a scrollable list of attraction cards beside it gives more information. The user compares labels and cards by hand. Selecting a stop shows its departures: live time, destination, delay and platform for trains, and scheduled time and destination for bus, tram and metro. The weather is shown on the page, and the user can switch between German and English.
 
 
 **What are the expected outcomes?**
