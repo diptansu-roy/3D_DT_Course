@@ -58,7 +58,7 @@ Q1. Which attractions are near my current position or a chosen stop, and what ar
 
 Q2. What is each attraction (history, construction date, significance)?
 
-Q3. What is the weather now (temperature, humidity, precipitation), and is it suitable for outdoor or indoor sights?
+Q3. What is the weather now (temperature, humidity, precipitation) .Is it suitable for outdoor or indoor sights?
 
 Q4. When is the next bus, tram, metro or train from a nearby stop, where is it headed, is it delayed?
 
@@ -72,7 +72,7 @@ Add one row for each stakeholder.
 | Stakeholder | Who are they? | What would make them happy? | What do they demand from a Digital Twin? | Geoinformation literacy (low / medium / high) | Domain knowledge of the theme (low / medium / high) |
 | --- | --- | --- | --- | --- | --- |
 | German tourists visiting Cologne (short stays) | Germans visiting from outside Cologne | To easily navigate and be aware of the various places to visit in the Innenstadt district; have local weather and public transport information shown together for easy planning in German. For example, Is it very cold outside? Can I visit a museum near the central station before my train departs? | Good UI and UX design for simple operability, short loading times, readable text, option to view the information in German| Low: Casual users who may/may not have a Geoinformation background | Low: Casual users with high turnover rates and limited number of uses per user |
-| Foreign tourists visiting Cologne (short stays) | Foreign tourists visiting from outside Germany | To be able to have access to weather, public transport information needed by tourists (Which bus goes to Heutmarkt?) in one convenient place and have the option to access it in English without reading German signs or timetables. | A simple tool where they can explore the Innenstadt region digitally before/while visiting it whilst being aware of external factors like train delays, weather etc. Not too complicated to navigate (Simple UI and Polished UX) | Low: Tourists are casual users and may/may not possess Geo-information literacy | Low: Tourists across the world have vastly different backgrounds and will use the tool a limited number of times per user. Low domain knowledge of digital twins is expected.
+| Foreign tourists visiting Cologne (short stays) | Foreign tourists visiting from outside Germany | To be able to have access to weather, public transport information needed by tourists (Which bus goes to Heumarkt?) in one convenient place and have the option to access it in English without reading German signs or timetables. | A simple tool where they can explore the Innenstadt region digitally before/while visiting it whilst being aware of external factors like train delays, weather etc. Not too complicated to navigate (Simple UI and Polished UX) | Low: Tourists are casual users and may/may not possess Geo-information literacy | Low: Tourists across the world have vastly different backgrounds and will use the tool a limited number of times per user. Low domain knowledge of digital twins is expected.
 
 **Summary of the user requirements: what are the expected outcomes and measurements?**
 
@@ -141,7 +141,7 @@ The Digital Twin is built and hosted locally, making it as simple as possible. T
 
 ### 3.1 How can the data interact with each other?
 
-All the data is linked through location or time. Each attraction is linked to its LoD2 building by the building ID stored in the attraction file. The building is labelled on the map, and the same ID connects it to its card in the side list, so selecting either one highlights the other (R1, R2). The photo-textured mesh is the visual layer, and the LoD2 buildings provide the identifiers and outlines.
+All the data is linked through location or time. Each attraction is linked to its LoD2 building in the attraction file. The building is labelled on the map, and the same ID connects it to its card in the side list, so selecting either one highlights the other (R1, R2). The photo-textured mesh is the visual layer, and the LoD2 buildings provide the identifiers and outlines.
 
 Public transport stops and attractions are linked by distance: for a selected stop, the attractions within walking distance are found, and the stop's next departures are shown next to them (R4). Rail stations are linked to their live train departures by the station number, and bus, tram and metro stops are linked to the scheduled timetable. The current weather is linked to the attractions by their type so that users can see which places suit the conditions (R3).
 
@@ -150,7 +150,7 @@ Together, the stop's next departure, the distance to an attraction and the curre
 ### 3.2 How can you process the data?
 
 1. Prepare the 3D data: Download the mesh and LoD2 scene layer packages (SLPK, I3S) for Innenstadt and display them locally with an I3S server.
-2. Build the attraction dataset: At least 10 attractions chosen, and their name, coordinates, history, construction date and significancen collected. Descriptions in German and English for the website.
+2. Build the attraction dataset: At least 10 attractions chosen, and their name, coordinates, history, construction date and significance collected. Descriptions in German and English for the website.
 3. Label the attractions: Draw each attraction's name as a label on the 3D map at its coordinates. 
 4. Prepare the stops: Download the bus, tram, metro and rail stops and keep only those inside the Innenstadt boundary in a GeoJSON.
 5. Prepare the scheduled timetable: Reduce the VRS timetable to the Innenstadt stops with a Python script, showing departure times and destinations for bus, tram and metro.
@@ -160,7 +160,7 @@ Together, the stop's next departure, the distance to an attraction and the curre
 9. Show results: The locally hosted 3D scene with the labels, list of attraction cards, the stops, departures and weather are drawn in one web page.
 
 **3D representation:** 
-The two layers used by the twin are the photorealistic textured mesh and building data. The mesh looks like the buildings, real streets, facades and the monuments. It has very high detail and is appealing for tourists. The mesh is one surface without separate buildings, so it does not have an LoD level. The LoD2 building data has the shape, roof form and height of each building as a separate object. It is a simple and open model that can be used with the mesh for labelling and works as a fallback if the mesh does not load. A higher level of detail (LoD3) or building interiors are not needed, because tourists only need to see and recognise the buildings from outside, and this data is not open for the area. LoD 1 is too low for a digital twin focused on visuals for tourists. The government of North Rhine-Westphalia offers LoD 2 level building data to use without any hinderances, further adding to the decision to use LoD2.
+The two layers used by the twin are the photorealistic textured mesh and building data. The mesh looks like the buildings, real streets, facades and the monuments. It has very high detail and is appealing for tourists. The mesh is one surface without separate buildings, so it does not have an LoD level. The LoD2 building data has the shape, roof form and height of each building as a separate object. It is a simple and open model that can be used with the mesh for labelling and works as a fallback if the mesh does not load. A higher level of detail (LoD3) or building interiors are not needed, because tourists only need to see and recognise the buildings from outside, and this data is not available for the area. LoD 1 is too low for a digital twin focused on visuals for tourists. The government of North Rhine-Westphalia offers LoD 2 level building data to use without any hindrances, further adding to the decision to use LoD2.
 
 ### 3.3 Flowchart
 
@@ -194,7 +194,7 @@ https://github.com/diptansu-roy/3D_DT_Course/blob/main/midterm/figures/flowchart
 | 4 (7–13 Jan) | Add the live train departures and weather, the timestamp and the missing-data handling. Add the attraction list, scheduled departures and the German/English switch. | The live API fails, or a field such as platform or precipitation is missing. Fallback: show the last reading, or a saved example response, and mark the field as not available |
 | 5–6 (14–29 Jan) | Test the whole page, fix bugs, record the demo video and prepare the presentation (22 Jan). | Late bugs. Fallback: show the finished parts and document what is missing |
 
-Commiting to GHithub whenever I make progress. Taking screenshots while building, so that the final documentation can be written from them.
+Commiting to Github whenever I make progress. Taking screenshots while building, so that the final documentation can be written from them.
 
 ## 4. Insights
 
