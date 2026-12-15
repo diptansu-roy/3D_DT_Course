@@ -2,7 +2,7 @@
 
 **Student name:** Diptansu Roy
 **Student number:** s3785505
-**Area of interest / case study:** _short title_
+**Area of interest / case study:** 3D Digital Twin of the Innenstadt region in Cologne, Germany
 
 ## How to use this repository
 
